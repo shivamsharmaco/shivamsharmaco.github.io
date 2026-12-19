@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Marketing Analytics To-Do</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #FFFFFF;
+      --surface: #F7F7F8;
+      --border: #E5E7EB;
+      --text: #111827;
+      --muted: #6B7280;
+      --accent: #2563EB;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .circle-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 19px;
+      height: 19px;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+      cursor: pointer;
+      display: inline-grid;
+      place-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .circle-checkbox:hover {
+      border-color: var(--accent);
+    }
+
+    .circle-checkbox:checked {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .circle-checkbox:checked::after {
+      content: "";
+      width: 9px;
+      height: 5px;
+      border-left: 1.75px solid #FFFFFF;
+      border-bottom: 1.75px solid #FFFFFF;
+      transform: rotate(-45deg) translate(0.5px, -0.5px);
+    }
+
+    .circle-checkbox:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .chevron {
+      transition: transform 0.15s ease;
+    }
+
+    .chevron.is-collapsed {
+      transform: rotate(-90deg);
+    }
+
+    .table-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .table-scroll::-webkit-scrollbar-thumb {
+      background-color: #D1D5DB;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#111827] min-h-screen">
+  <!-- Header -->
+  <header class="sticky top-0 z-20 bg-[#F7F7F8]/95 backdrop-blur-sm border-b border-[#E5E7EB]">
+    <div class="max-w-[860px] mx-auto px-5 sm:px-6 pt-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-3">
+        <div class="flex flex-wrap items-baseline gap-3 min-w-0">
+          <h1 class="text-[19px] sm:text-[20px] font-semibold tracking-[-0.02em] text-[#111827]">
+            Marketing Analytics To-Do
+          </h1>
+          <span id="progress-label" class="text-[12.5px] font-medium text-[#6B7280] tabular-nums">
+            0 of 0 active tasks done · 0 hrs remaining
+          </span>
+        </div>
+        <span id="toast-msg" class="hidden text-[12px] font-medium text-[#2563EB]" role="status" aria-live="polite"></span>
+      </div>
+
+      <!-- Hairline blue progress bar -->
+      <div class="w-full h-[3px] bg-[#E5E7EB] mt-3 rounded-full overflow-hidden">
+        <div id="progress-fill" class="h-full bg-[#2563EB] transition-all duration-200 ease-out" style="width: 0%;"></div>
+      </div>
+
+      <!-- 3-tab switcher -->
+      <nav class="flex items-center gap-6 mt-3" aria-label="Main navigation">
+        <button type="button" data-tab="checklist" class="nav-tab pb-2.5 text-[13.5px] font-medium border-b-2 border-[#2563EB] text-[#2563EB]">
+          Checklist
+        </button>
+        <button type="button" data-tab="sponsors" class="nav-tab pb-2.5 text-[13.5px] font-medium border-b-2 border-transparent text-[#6B7280] hover:text-[#111827]">
+          Sponsors
+        </button>
+        <button type="button" data-tab="visa" class="nav-tab pb-2.5 text-[13.5px] font-medium border-b-2 border-transparent text-[#6B7280] hover:text-[#111827]">
+          Visa Notes
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-[860px] mx-auto px-5 sm:px-6 py-6 sm:py-8">
+    <!-- TAB 1: CHECKLIST -->
+    <section id="panel-checklist" class="space-y-6">
+      <!-- Toolbar -->
+      <div class="flex flex-col gap-3 pb-4 border-b border-[#E5E7EB]">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <input
+            id="task-search"
+            type="search"
+            placeholder="Search tasks, notes, category, or phase..."
+            aria-label="Search tasks"
+            class="w-full sm:w-72 text-[13.5px] bg-[#F7F7F8] border border-[#E5E7EB] rounded-lg px-3 py-1.5 text-[#111827] placeholder:text-[#6B7280]"
+          />
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-toggle-add-task" type="button" class="text-[13px] font-medium bg-[#2563EB] text-white px-3 py-1.5 rounded-lg hover:bg-[#1D4ED8] transition-colors">
+              + Add Task
+            </button>
+            <button id="btn-export-md" type="button" class="text-[13px] font-medium text-[#111827] bg-white border border-[#E5E7EB] px-3 py-1.5 rounded-lg hover:bg-[#F7F7F8] transition-colors">
+              Export Markdown
+            </button>
+            <div id="reset-slot" class="inline-flex items-center gap-1.5">
+              <button id="btn-reset" type="button" class="text-[13px] text-[#6B7280] hover:text-[#111827] px-2.5 py-1.5 rounded-lg">
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- Status filter pills -->
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Status filter">
+            <button type="button" data-filter="all" class="status-pill text-[12.5px] font-medium px-3 py-1 rounded-full bg-[#2563EB] text-white">All</button>
+            <button type="button" data-filter="active" class="status-pill text-[12.5px] font-medium px-3 py-1 rounded-full bg-[#F7F7F8] text-[#6B7280] hover:text-[#111827]">Active</button>
+            <button type="button" data-filter="done" class="status-pill text-[12.5px] font-medium px-3 py-1 rounded-full bg-[#F7F7F8] text-[#6B7280] hover:text-[#111827]">Done</button>
+            <button type="button" data-filter="deferred" class="status-pill text-[12.5px] font-medium px-3 py-1 rounded-full bg-[#F7F7F8] text-[#6B7280] hover:text-[#111827]">Deferred</button>
+          </div>
+
+          <!-- Sort segmented toggle -->
+          <div class="inline-flex items-center p-0.5 rounded-lg bg-[#F7F7F8] border border-[#E5E7EB]" role="group" aria-label="Sort mode">
+            <button type="button" data-sort="chronological" class="sort-toggle text-[12px] font-medium px-2.5 py-1 rounded-md bg-white text-[#111827] border border-[#E5E7EB]">
+              Chronological
+            </button>
+            <button type="button" data-sort="category" class="sort-toggle text-[12px] font-medium px-2.5 py-1 rounded-md text-[#6B7280] hover:text-[#111827] border border-transparent">
+              By Category
+            </button>
+            <button type="button" data-sort="priority" class="sort-toggle text-[12px] font-medium px-2.5 py-1 rounded-md text-[#6B7280] hover:text-[#111827] border border-transparent">
+              By Priority
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline Add Task Form -->
+      <form id="form-add-task" class="hidden bg-[#F7F7F8] border border-[#E5E7EB] rounded-xl p-4 space-y-3" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-[1fr_200px] gap-2.5">
+          <input
+            id="input-task-title"
+            type="text"
+            placeholder="Task title"
+            required
+            class="text-[13.5px] bg-white border border-[#E5E7EB] rounded-lg px-3 py-2 text-[#111827] placeholder:text-[#6B7280]"
+          />
+          <select
+            id="input-task-category"
+            aria-label="Category"
+            class="text-[13px] bg-white border border-[#E5E7EB] rounded-lg px-2.5 py-2 text-[#111827]"
+          ></select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-[1fr_130px_110px] gap-2.5">
+          <select
+            id="input-task-phase"
+            aria-label="Phase"
+            class="text-[13px] bg-white border border-[#E5E7EB] rounded-lg px-2.5 py-2 text-[#111827]"
+          ></select>
+          <select
+            id="input-task-priority"
+            aria-label="Priority"
+            class="text-[13px] bg-white border border-[#E5E7EB] rounded-lg px-2.5 py-2 text-[#111827]"
+          >
+            <option value="Critical">Critical</option>
+            <option value="High" selected>High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <input
+            id="input-task-hours"
+            type="text"
+            placeholder="Hours (e.g. 2h)"
+            aria-label="Estimated hours"
+            class="text-[13px] bg-white border border-[#E5E7EB] rounded-lg px-3 py-2 text-[#111827] placeholder:text-[#6B7280]"
+          />
+        </div>
+
+        <textarea
+          id="input-task-note"
+          rows="2"
+          placeholder="Notes (optional)"
+          aria-label="Task notes"
+          class="w-full text-[13px] bg-white border border-[#E5E7EB] rounded-lg px-3 py-2 text-[#111827] placeholder:text-[#6B7280] resize-y"
+        ></textarea>
+
+        <div class="flex items-center justify-end gap-2">
+          <button id="btn-cancel-add-task" type="button" class="text-[13px] text-[#6B7280] hover:text-[#111827] px-3 py-1.5 rounded-lg">
+            Cancel
+          </button>
+          <button type="submit" class="text-[13px] font-medium bg-[#2563EB] text-white px-4 py-1.5 rounded-lg hover:bg-[#1D4ED8]">
+            Save Task
+          </button>
+        </div>
+      </form>
+
+      <!-- Task Groups Container -->
+      <div id="task-groups" class="space-y-6"></div>
+      <p id="task-empty" class="hidden text-[14px] text-[#6B7280] text-center py-10">
+        No tasks match your current search or filter.
+      </p>
+    </section>
+
+    <!-- TAB 2: SPONSORS -->
+    <section id="panel-sponsors" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E5E7EB]">
+        <div>
+          <h2 class="text-[16px] font-semibold text-[#111827]">UK Licensed Sponsor Tracker</h2>
+          <p class="text-[13px] text-[#6B7280] mt-0.5">
+            Track target companies, SOC codes, licence status, and application progress locally.
+          </p>
+        </div>
+        <button id="btn-export-csv" type="button" class="text-[13px] font-medium text-[#111827] bg-white border border-[#E5E7EB] px-3 py-1.5 rounded-lg hover:bg-[#F7F7F8]">
+          Export CSV
+        </button>
+      </div>
+
+      <!-- Summary bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-[#F7F7F8] border border-[#E5E7EB] rounded-xl px-4 py-3">
+          <div class="text-[12px] text-[#6B7280]">Applied</div>
+          <div id="sp-stat-applied" class="text-[20px] font-semibold text-[#111827] tabular-nums mt-0.5">0</div>
+        </div>
+        <div class="bg-[#F7F7F8] border border-[#E5E7EB] rounded-xl px-4 py-3">
+          <div class="text-[12px] text-[#6B7280]">Interviews / Offers</div>
+          <div id="sp-stat-offers" class="text-[20px] font-semibold text-[#2563EB] tabular-nums mt-0.5">0</div>
+        </div>
+      </div>
+
+      <!-- Add Company Toggle -->
+      <div class="flex items-center justify-end">
+        <button id="btn-toggle-add-sponsor" type="button" class="text-[13px] font-medium bg-[#2563EB] text-white px-3.5 py-1.5 rounded-lg hover:bg-[#1D4ED8]">
+          + Add Company
+        </button>
+      </div>
+
+      <!-- Inline Add Company Form -->
+      <form id="form-add-sponsor" class="hidden bg-[#F7F7F8] border border-[#E5E7EB] rounded-xl p-4 space-y-3" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+          <input id="sp-input-company" type="text" placeholder="Company" required class="text-[13px] bg-white border border-[#E5E7EB] rounded-lg px-3 py-2 placeholder:text-[#6B7280]" />
+          <input id="sp-input-role" type="text" placeholder="Role Title" required class="text-[13px] bg-white border border-[#E5E7EB] rounded-lg px-3 py-2 placeholder:text-[#6B7280]" />
+          <input id="sp-input-soc" type="text" placeholder="SOC Code (e.g. 2434)" class="text-[13px] bg-white border border-[#E5E7EB] rounded-lg px-3 py-2 placeholder:text-[#6B7280]" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <select id="sp-input-licence" aria-label="Licence Status" class="text-[13px] bg-white border border-[#E5E7EB] rounded-lg px-2.5 py-2 text-[#111827]">
+            <option value="Confirmed">Licence: Confirmed</option>
+            <option value="Check" selected>Licence: Check</option>
+            <option value="Grad Visa Only">Licence: Grad Visa Only</option>
+            <option value="No">Licence: No</option>
+          </select>
+          <input id="sp-input-salary" type="text" placeholder="Salary (e.g. £34,000)" class="text-[13px] bg-white border border-[#E5E7EB] rounded-lg px-3 py-2 placeholder:text-[#6B7280]" />
+          <select id="sp-input-stage" aria-label="Stage" class="text-[13px] bg-white border border-[#E5E7EB] rounded-lg px-2.5 py-2 text-[#111827]">
+            <option value="Researching" selected>Researching</option>
+            <option value="Applied">Applied</option>
+            <option value="Test">Test</option>
+            <option value="Interview">Interview</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+        <input id="sp-input-notes" type="text" placeholder="Notes (optional)" class="w-full text-[13px] bg-white border border-[#E5E7EB] rounded-lg px-3 py-2 placeholder:text-[#6B7280]" />
+        <div class="flex items-center justify-end gap-2">
+          <button id="btn-cancel-add-sponsor" type="button" class="text-[13px] text-[#6B7280] hover:text-[#111827] px-3 py-1.5 rounded-lg">
+            Cancel
+          </button>
+          <button type="submit" class="text-[13px] font-medium bg-[#2563EB] text-white px-4 py-1.5 rounded-lg hover:bg-[#1D4ED8]">
+            Save Company
+          </button>
+        </div>
+      </form>
+
+      <!-- Sponsors Table -->
+      <div class="table-scroll overflow-x-auto border border-[#E5E7EB] rounded-xl bg-white">
+        <table class="w-full min-w-[760px] text-left border-collapse">
+          <thead>
+            <tr class="bg-[#F7F7F8] border-b border-[#E5E7EB] text-[12px] font-medium text-[#6B7280]">
+              <th class="py-2.5 px-3">Company</th>
+              <th class="py-2.5 px-3">Role Title</th>
+              <th class="py-2.5 px-2.5 w-[78px]">SOC</th>
+              <th class="py-2.5 px-2.5 w-[124px]">Licence</th>
+              <th class="py-2.5 px-2.5 w-[120px]">Salary</th>
+              <th class="py-2.5 px-2.5 w-[124px]">Stage</th>
+              <th class="py-2.5 px-2.5">Notes</th>
+              <th class="py-2.5 px-2.5 w-[60px]"></th>
+            </tr>
+          </thead>
+          <tbody id="sponsors-body" class="divide-y divide-[#E5E7EB] text-[13px]"></tbody>
+        </table>
+      </div>
+      <p id="sponsors-empty" class="hidden text-[13.5px] text-[#6B7280] text-center py-6">
+        No companies added yet.
+      </p>
+    </section>
+
+    <!-- TAB 3: VISA NOTES -->
+    <section id="panel-visa" class="hidden space-y-6 text-[14px] leading-[1.6] text-[#111827]">
+      <div class="pb-4 border-b border-[#E5E7EB]">
+        <h2 class="text-[16px] font-semibold text-[#111827]">UK Visa & SOC Code Reference (Dec 2026 / HC 791)</h2>
+        <p class="text-[13px] text-[#6B7280] mt-1">
+          Published GOV.UK thresholds for a 37.5-hour week. Occupation coding depends strictly on actual job duties, never job titles.
+        </p>
+      </div>
+
+      <div class="table-scroll overflow-x-auto border border-[#E5E7EB] rounded-xl bg-white">
+        <table class="w-full min-w-[660px] text-left border-collapse">
+          <thead>
+            <tr class="bg-[#F7F7F8] border-b border-[#E5E7EB] text-[12px] font-medium text-[#6B7280]">
+              <th class="py-2.5 px-3 w-[70px]">SOC</th>
+              <th class="py-2.5 px-3">Role Family</th>
+              <th class="py-2.5 px-3 w-[125px]">Skill Level</th>
+              <th class="py-2.5 px-3 w-[145px]">Standard Threshold</th>
+              <th class="py-2.5 px-3 w-[135px]">New-Entrant Floor</th>
+              <th class="py-2.5 px-3">Verdict</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E5E7EB] text-[13px]">
+            <tr>
+              <td class="py-2.5 px-3 font-medium tabular-nums">2434</td>
+              <td class="py-2.5 px-3">Customer Insights / Research Analyst</td>
+              <td class="py-2.5 px-3 text-[#2563EB] font-medium">RQF 6+ (Permanent)</td>
+              <td class="py-2.5 px-3 tabular-nums">£41,700 (GR £38,800)</td>
+              <td class="py-2.5 px-3 tabular-nums font-medium">£33,400</td>
+              <td class="py-2.5 px-3 text-[#6B7280]">Sweet spot; clears entry-level London pay.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-medium tabular-nums">2431</td>
+              <td class="py-2.5 px-3">Business Analyst / Consulting</td>
+              <td class="py-2.5 px-3 text-[#2563EB] font-medium">RQF 6+ (Permanent)</td>
+              <td class="py-2.5 px-3 tabular-nums">£50,200</td>
+              <td class="py-2.5 px-3 tabular-nums font-medium">£35,100</td>
+              <td class="py-2.5 px-3 text-[#6B7280]">High priority; reopens BA and consulting schemes.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-medium tabular-nums">2432</td>
+              <td class="py-2.5 px-3">Marketing &amp; Commercial Managers</td>
+              <td class="py-2.5 px-3 text-[#2563EB] font-medium">RQF 6+ (Permanent)</td>
+              <td class="py-2.5 px-3 tabular-nums">£50,100</td>
+              <td class="py-2.5 px-3 tabular-nums font-medium">£35,000</td>
+              <td class="py-2.5 px-3 text-[#6B7280]">Strong 18-month progression target.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-medium tabular-nums">2133</td>
+              <td class="py-2.5 px-3">IT / Martech Business Analyst</td>
+              <td class="py-2.5 px-3 text-[#2563EB] font-medium">RQF 6+ (Permanent)</td>
+              <td class="py-2.5 px-3 tabular-nums">£54,900</td>
+              <td class="py-2.5 px-3 tabular-nums font-medium">£38,400</td>
+              <td class="py-2.5 px-3 text-[#6B7280]">Stretch lane for technical Martech/CRM BA roles.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-medium tabular-nums">3544</td>
+              <td class="py-2.5 px-3">Data Analyst</td>
+              <td class="py-2.5 px-3 text-[#6B7280]">TSL (RQF 3 to 5)</td>
+              <td class="py-2.5 px-3 tabular-nums">£41,700 (GR £34,900)</td>
+              <td class="py-2.5 px-3 text-[#6B7280]">Confirm with UWL</td>
+              <td class="py-2.5 px-3 text-[#6B7280]">Expires 31 Jul 2028; no dependants. Secondary only.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-medium tabular-nums">3554</td>
+              <td class="py-2.5 px-3">Marketing / CRM Associate &amp; Exec</td>
+              <td class="py-2.5 px-3 text-[#6B7280]">Removed</td>
+              <td class="py-2.5 px-3 text-[#6B7280]">N/A</td>
+              <td class="py-2.5 px-3 text-[#6B7280]">N/A</td>
+              <td class="py-2.5 px-3 text-[#6B7280]">Not sponsorable from 1 Jan 2027. Graduate route only.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="space-y-3 pt-1">
+        <h3 class="text-[14px] font-semibold text-[#111827]">4 questions for UWL International Student Advice (Early January 2027)</h3>
+        <ol class="space-y-2 text-[13.5px] text-[#111827] pl-5 list-decimal marker:text-[#2563EB] marker:font-medium">
+          <li>Does the Option E new-entrant salary discount apply to Temporary Shortage List (TSL) roles such as SOC 3544 under HC 791?</li>
+          <li>How many months of the 4-year combined new-entrant cap are deducted by an 18-month Graduate visa?</li>
+          <li>Which permanent RQF 6+ SOC codes best match target duties across customer insights, marketing analytics, and business analysis?</li>
+          <li>Are an external MSc consultancy host engagement and personal web projects (such as Coverstoryedit) compliant with Student visa rules?</li>
+        </ol>
+      </div>
+
+      <div class="bg-[#F7F7F8] border border-[#E5E7EB] rounded-xl p-4 text-[13px] text-[#6B7280] leading-[1.55]">
+        Always verify actual job duties, live salary thresholds, sponsor licence records, and current immigration rules directly with the UWL International Student Advice Team or a regulated UK immigration adviser before making visa or employment decisions.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'mkt_analytics_todo_v4';
+
+      var PHASES = [
+        'Phase 1: SQL & Foundations',
+        'Phase 2: Python & Project 1',
+        'Phase 3: Dashboards & GA4',
+        'Phase 4: Experimentation & Project 2',
+        'Phase 5: Consultancy & Applications',
+        'Phase 6: Post-Graduation',
+        'Deferred / Later'
+      ];
+
+      var CATEGORIES = [
+        'SQL & BigQuery',
+        'Python & Statistics',
+        'GA4, Excel & BI',
+        'AI & n8n Automation',
+        'Portfolio Projects',
+        'Job Search & Visa',
+        'Deferred / Later'
+      ];
+
+      var PRIORITIES = ['Critical', 'High', 'Medium', 'Low'];
+
+      var LICENCE_OPTIONS = ['Confirmed', 'Check', 'Grad Visa Only', 'No'];
+      var STAGE_OPTIONS = ['Researching', 'Applied', 'Test', 'Interview', 'Offer', 'Rejected'];
+
+      var PRELOADED_TASKS = [
+        // SQL & BigQuery
+        { id: 't1', category: 'SQL & BigQuery', title: 'DataCamp: Introduction to SQL', phase: 'Phase 1: SQL & Foundations', priority: 'Critical', hours: '2h', done: false, note: 'Core SELECT, WHERE, GROUP BY basics.' },
+        { id: 't2', category: 'SQL & BigQuery', title: 'DataCamp: Intermediate SQL', phase: 'Phase 1: SQL & Foundations', priority: 'Critical', hours: '4h', done: false, note: 'Filtering, aggregates, and sorting.' },
+        { id: 't3', category: 'SQL & BigQuery', title: 'DataCamp: Joining Data in SQL', phase: 'Phase 1: SQL & Foundations', priority: 'Critical', hours: '4h', done: false, note: 'INNER, LEFT, FULL joins and multi-table logic.' },
+        { id: 't4', category: 'SQL & BigQuery', title: 'DataCamp: Data Manipulation in SQL', phase: 'Phase 1: SQL & Foundations', priority: 'High', hours: '4h', done: false, note: 'CASE WHEN, subqueries, CTEs, and window functions.' },
+        { id: 't5', category: 'SQL & BigQuery', title: 'Set up free Google BigQuery Sandbox', phase: 'Phase 1: SQL & Foundations', priority: 'Critical', hours: '1h', done: false, note: 'Mac-friendly SQL environment linked to Looker Studio.' },
+        { id: 't6', category: 'SQL & BigQuery', title: 'Load UCI Online Retail II into BigQuery', phase: 'Phase 1: SQL & Foundations', priority: 'High', hours: '2h', done: false, note: "Inspect nulls, 'C' cancellations, and non-product fees." },
+        { id: 't7', category: 'SQL & BigQuery', title: 'Query Google public GA4 BigQuery sample', phase: 'Phase 3: Dashboards & GA4', priority: 'Medium', hours: '3h', done: false, note: 'Zero-visa-risk real GA4 event schema practice.' },
+        { id: 't8', category: 'SQL & BigQuery', title: 'Timed SQL interview drills', phase: 'Phase 5: Consultancy & Applications', priority: 'High', hours: '4h', done: false, note: 'Cohorts, retention, joins, and duplicate checks.' },
+
+        // Python & Statistics
+        { id: 't9', category: 'Python & Statistics', title: 'DataCamp: Introduction to Python (Course 1)', phase: 'Phase 1: SQL & Foundations', priority: 'High', hours: '3h', done: true, note: 'Completed: syntax, lists, functions, and basic NumPy.' },
+        { id: 't10', category: 'Python & Statistics', title: 'DataCamp: Intermediate Python (Course 2)', phase: 'Phase 2: Python & Project 1', priority: 'High', hours: '4h', done: false, note: 'Resume after SQL basics: dicts, loops, and matplotlib.' },
+        { id: 't11', category: 'Python & Statistics', title: 'Investigating Netflix Movies (bonus drill)', phase: 'Phase 2: Python & Project 1', priority: 'Low', hours: '2h', done: false, note: 'Muscle-memory drill only; keep off CV and GitHub showcase.' },
+        { id: 't12', category: 'Python & Statistics', title: 'DataCamp: Data Manipulation with pandas', phase: 'Phase 2: Python & Project 1', priority: 'High', hours: '4h', done: false, note: 'Aggregating, slicing, and cleaning commercial tables.' },
+        { id: 't13', category: 'Python & Statistics', title: 'DataCamp: Joining Data with pandas', phase: 'Phase 2: Python & Project 1', priority: 'High', hours: '4h', done: false, note: 'Merging multi-table marketing and customer datasets.' },
+        { id: 't14', category: 'Python & Statistics', title: 'DataCamp: Introduction to Statistics in Python', phase: 'Phase 3: Dashboards & GA4', priority: 'High', hours: '4h', done: false, note: 'Distributions, sampling, correlation, and uncertainty.' },
+        { id: 't15', category: 'Python & Statistics', title: 'DataCamp: Cleaning Data & Dates/Times', phase: 'Phase 3: Dashboards & GA4', priority: 'Medium', hours: '4h', done: false, note: 'Handling messy strings, duplicates, and timestamp cohorts.' },
+        { id: 't16', category: 'Python & Statistics', title: 'DataCamp: Hypothesis Testing & Experimental Design', phase: 'Phase 4: Experimentation & Project 2', priority: 'High', hours: '6h', done: false, note: 'A/B test setup, pre-test sample size, MDE, and confidence intervals.' },
+
+        // GA4, Excel & BI
+        { id: 't17', category: 'GA4, Excel & BI', title: 'Google Skillshop: GA4 Certification', phase: 'Phase 1: SQL & Foundations', priority: 'Critical', hours: '4h', done: false, note: 'Free cert: events, funnels, conversions, and attribution.' },
+        { id: 't18', category: 'GA4, Excel & BI', title: 'Commercial Excel reporting polish', phase: 'Phase 2: Python & Project 1', priority: 'Critical', hours: '3h', done: false, note: 'Pivot tables, XLOOKUP/INDEX-MATCH, SUMIFS, and summaries.' },
+        { id: 't19', category: 'GA4, Excel & BI', title: 'Build Looker Studio dashboard (Project 1)', phase: 'Phase 3: Dashboards & GA4', priority: 'High', hours: '4h', done: false, note: 'Connect directly to BigQuery on MacBook Pro.' },
+        { id: 't20', category: 'GA4, Excel & BI', title: 'Google Tag Manager (GTM) basics', phase: 'Phase 3: Dashboards & GA4', priority: 'Medium', hours: '2h', done: false, note: 'Understand event tracking and data QA fundamentals.' },
+        { id: 't21', category: 'GA4, Excel & BI', title: 'HubSpot Academy: CRM fundamentals', phase: 'Phase 4: Experimentation & Project 2', priority: 'Medium', hours: '3h', done: false, note: 'Lifecycle stages, segmentation, and attribution concepts.' },
+        { id: 't22', category: 'GA4, Excel & BI', title: 'Power BI Desktop check (university Windows PC)', phase: 'Phase 5: Consultancy & Applications', priority: 'Low', hours: '2h', done: false, note: 'Only if a specific target role explicitly requires Power BI.' },
+
+        // AI & n8n Automation
+        { id: 't23', category: 'AI & n8n Automation', title: 'Set up n8n (local or cloud starter)', phase: 'Phase 1: SQL & Foundations', priority: 'High', hours: '1h', done: false, note: 'Focus on one orchestration platform deeply.' },
+        { id: 't24', category: 'AI & n8n Automation', title: 'Build deterministic n8n weekly KPI flow', phase: 'Phase 1: SQL & Foundations', priority: 'High', hours: '3h', done: false, note: 'Synthetic Google Sheets -> KPI check -> LLM summary -> manual review.' },
+        { id: 't25', category: 'AI & n8n Automation', title: 'Wire n8n to Project 1 aggregate segments', phase: 'Phase 3: Dashboards & GA4', priority: 'Medium', hours: '2h', done: false, note: 'Never send raw PII to LLMs; keep manual approval step.' },
+        { id: 't26', category: 'AI & n8n Automation', title: 'Learn REST APIs, webhooks & JSON basics', phase: 'Phase 4: Experimentation & Project 2', priority: 'Medium', hours: '3h', done: false, note: 'Connect tools cleanly with error handling.' },
+
+        // Portfolio Projects
+        { id: 't27', category: 'Portfolio Projects', title: 'Set up clean GitHub account & README template', phase: 'Phase 1: SQL & Foundations', priority: 'High', hours: '1h', done: false, note: '5-part structure: Exec Summary, Context, Visuals, Action, Code.' },
+        { id: 't28', category: 'Portfolio Projects', title: 'Project 1: Clean UCI Online Retail II', phase: 'Phase 2: Python & Project 1', priority: 'High', hours: '4h', done: false, note: "Document 'C' cancellations, missing IDs, and POST/BANK CHARGES." },
+        { id: 't29', category: 'Portfolio Projects', title: 'Project 1: RFM + chronological back-test', phase: 'Phase 2: Python & Project 1', priority: 'High', hours: '5h', done: false, note: 'Build segments on earlier window, test behaviour in next window.' },
+        { id: 't30', category: 'Portfolio Projects', title: 'Project 1: Publish README & LinkedIn post', phase: 'Phase 2: Python & Project 1', priority: 'High', hours: '2h', done: false, note: '150-word takeaway with 1 crisp chart; no margin overclaims.' },
+        { id: 't31', category: 'Portfolio Projects', title: 'Project 2: Landing-page A/B test evaluation', phase: 'Phase 4: Experimentation & Project 2', priority: 'High', hours: '5h', done: false, note: 'Check duplicates, SRM, lift, and CIs; avoid post-hoc power alerts.' },
+        { id: 't32', category: 'Portfolio Projects', title: 'Project 2: Publish README & LinkedIn post', phase: 'Phase 4: Experimentation & Project 2', priority: 'Medium', hours: '2h', done: false, note: 'Focus on statistical vs commercial significance.' },
+        { id: 't33', category: 'Portfolio Projects', title: 'Project 3: MSc Consultancy Project (Flagship)', phase: 'Phase 5: Consultancy & Applications', priority: 'Critical', hours: '20h', done: false, note: 'Real client data if UWL and visa allow; sanitise for interviews.' },
+
+        // Job Search & Visa
+        { id: 't34', category: 'Job Search & Visa', title: 'Book UWL International Student Advice meeting', phase: 'Phase 1: SQL & Foundations', priority: 'Critical', hours: '1h', done: false, note: 'Verify Option E/TSL, 4-year cap, SOC codes, and consultancy rules.' },
+        { id: 't35', category: 'Job Search & Visa', title: 'Rewrite UK ATS CV (SQL, Excel, GA4 focus)', phase: 'Phase 1: SQL & Foundations', priority: 'Critical', hours: '3h', done: false, note: 'List only demonstrable skills; target standard analyst titles.' },
+        { id: 't36', category: 'Job Search & Visa', title: 'Update LinkedIn headline & About section', phase: 'Phase 1: SQL & Foundations', priority: 'High', hours: '1h', done: false, note: 'MSc Digital Marketing | Analytics & Insights | SQL, Python, GA4.' },
+        { id: 't37', category: 'Job Search & Visa', title: 'Build 40-50 licensed UK sponsor target list', phase: 'Phase 1: SQL & Foundations', priority: 'Critical', hours: '4h', done: false, note: '60% RQF 6 sponsors, 25% unclear sponsors, 15% high-learning.' },
+        { id: 't38', category: 'Job Search & Visa', title: 'Apply to open graduate schemes', phase: 'Phase 1: SQL & Foundations', priority: 'Critical', hours: '8h', done: false, note: 'Target SOC 2434 (Insights) and SOC 2431 (Business Analyst).' },
+        { id: 't39', category: 'Job Search & Visa', title: 'Weekly aptitude test practice', phase: 'Phase 1: SQL & Foundations', priority: 'High', hours: '4h', done: false, note: 'Numerical reasoning, situational judgement, and video interviews.' },
+        { id: 't40', category: 'Job Search & Visa', title: 'Pitch MSc consultancy host organisations', phase: 'Phase 1: SQL & Foundations', priority: 'High', hours: '4h', done: false, note: 'Prioritise hosts with real GA4, Shopify, CRM, or ad data.' },
+        { id: 't41', category: 'Job Search & Visa', title: 'Confirm MSc consultancy host & data access', phase: 'Phase 2: Python & Project 1', priority: 'High', hours: '2h', done: false, note: 'Confirm UWL approval, privacy rules, and portfolio rights.' },
+        { id: 't42', category: 'Job Search & Visa', title: 'Complete strategy & progress audit', phase: 'Phase 3: Dashboards & GA4', priority: 'High', hours: '1h', done: false, note: 'Verify SQL, Project 1, Looker Studio, n8n, and active apps.' },
+        { id: 't43', category: 'Job Search & Visa', title: 'Direct LinkedIn outreach to Hiring Managers', phase: 'Phase 4: Experimentation & Project 2', priority: 'High', hours: '5h', done: false, note: '3-sentence pitch linking Project 1 or 2 as proof of work.' },
+        { id: 't44', category: 'Job Search & Visa', title: 'Bulk applications for direct analyst roles', phase: 'Phase 5: Consultancy & Applications', priority: 'High', hours: '10h', done: false, note: 'Ramp heavily near completion; diagnose bottlenecks after 4-6 weeks.' },
+        { id: 't45', category: 'Job Search & Visa', title: 'Apply for 18-month Graduate Visa', phase: 'Phase 6: Post-Graduation', priority: 'Critical', hours: '2h', done: false, note: 'Once UWL officially reports completion (confirm exact dates).' },
+        { id: 't46', category: 'Job Search & Visa', title: 'Mid-route role progression audit', phase: 'Phase 6: Post-Graduation', priority: 'High', hours: '1h', done: false, note: 'Verify daily SQL/Python ownership and RQF 6 progression path.' },
+        { id: 't47', category: 'Job Search & Visa', title: 'Pre-TSL sponsorship checkpoint', phase: 'Phase 6: Post-Graduation', priority: 'Critical', hours: '2h', done: false, note: 'Confirm Skilled Worker sponsorship well ahead of the scheduled 31 Jul 2028 TSL removal.' },
+
+        // Deferred / Later
+        { id: 't48', category: 'Deferred / Later', title: 'DataCamp ML modules (Courses 21-23)', phase: 'Deferred / Later', priority: 'Low', hours: '15h', done: false, note: 'Park scikit-learn, clustering, and trees until offers roll in.' },
+        { id: 't49', category: 'Deferred / Later', title: 'DataCamp Associate Data Scientist exam', phase: 'Deferred / Later', priority: 'Low', hours: '4h', done: false, note: 'Included in Premium; do not delay applications.' },
+        { id: 't50', category: 'Deferred / Later', title: 'Subscription Churn ML + LLM project', phase: 'Deferred / Later', priority: 'Low', hours: '10h', done: false, note: 'Dropped to protect weekly hours and avoid causal overclaims.' },
+        { id: 't51', category: 'Deferred / Later', title: 'Extra tool sprawl (dbt, Clay, Salesforce, JS, GEO)', phase: 'Deferred / Later', priority: 'Low', hours: '0h', done: false, note: 'Learn only if a specific interview or role requires it.' }
+      ];
+
+      var PRELOADED_SPONSORS = [
+        {
+          id: 's1',
+          company: 'Fospha (Example)',
+          role: 'Graduate Customer Intelligence Executive',
+          soc: '2434',
+          licence: 'Check',
+          salary: '\u00a334,000 + 10% bonus',
+          stage: 'Researching',
+          notes: 'Verify licence on GOV.UK register.'
+        },
+        {
+          id: 's2',
+          company: 'Harnham Client (Example)',
+          role: 'Graduate CRM Analyst (Data)',
+          soc: '2434',
+          licence: 'Check',
+          salary: '\u00a335,000 + bonus',
+          stage: 'Researching',
+          notes: 'Agency listing; confirm direct employer.'
+        },
+        {
+          id: 's3',
+          company: 'Searchable (Example)',
+          role: 'GTM Engineer',
+          soc: '2133',
+          licence: 'Check',
+          salary: 'Check',
+          stage: 'Researching',
+          notes: 'Requires n8n, APIs, and CRM skills.'
+        }
+      ];
+
+      function buildDefaultState() {
+        var checkedMap = {};
+        for (var i = 0; i < PRELOADED_TASKS.length; i++) {
+          if (PRELOADED_TASKS[i].done) {
+            checkedMap[PRELOADED_TASKS[i].id] = true;
+          }
+        }
+        return {
+          sortMode: 'chronological',
+          checked: checkedMap,
+          collapsed: { 'Deferred / Later': true },
+          customTasks: [],
+          sponsors: PRELOADED_SPONSORS.map(function (s) {
+            return {
+              id: s.id,
+              company: s.company,
+              role: s.role,
+              soc: s.soc,
+              licence: s.licence,
+              salary: s.salary,
+              stage: s.stage,
+              notes: s.notes
+            };
+          })
+        };
+      }
+
+      function loadState() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return buildDefaultState();
+          var parsed = JSON.parse(raw);
+          var def = buildDefaultState();
+          var sortMode = (parsed && (parsed.sortMode === 'chronological' || parsed.sortMode === 'category' || parsed.sortMode === 'priority'))
+            ? parsed.sortMode
+            : 'chronological';
+          return {
+            sortMode: sortMode,
+            checked: (parsed && parsed.checked && typeof parsed.checked === 'object') ? parsed.checked : def.checked,
+            collapsed: (parsed && parsed.collapsed && typeof parsed.collapsed === 'object') ? parsed.collapsed : def.collapsed,
+            customTasks: (parsed && Array.isArray(parsed.customTasks)) ? parsed.customTasks : [],
+            sponsors: (parsed && Array.isArray(parsed.sponsors)) ? parsed.sponsors : def.sponsors
+          };
+        } catch (err) {
+          return buildDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage errors safely
+        }
+      }
+
+      var state = loadState();
+      var activeTab = 'checklist';
+      var statusFilter = 'all';
+      var searchText = '';
+      var openNotes = {};
+      var confirmingReset = false;
+      var toastTimeout = null;
+
+      function init() {
+        var el = {
+          progressLabel: document.getElementById('progress-label'),
+          progressFill: document.getElementById('progress-fill'),
+          toastMsg: document.getElementById('toast-msg'),
+          navTabs: document.querySelectorAll('.nav-tab'),
+          panelChecklist: document.getElementById('panel-checklist'),
+          panelSponsors: document.getElementById('panel-sponsors'),
+          panelVisa: document.getElementById('panel-visa'),
+          taskSearch: document.getElementById('task-search'),
+          statusPills: document.querySelectorAll('.status-pill'),
+          sortToggles: document.querySelectorAll('.sort-toggle'),
+          btnToggleAddTask: document.getElementById('btn-toggle-add-task'),
+          formAddTask: document.getElementById('form-add-task'),
+          btnCancelAddTask: document.getElementById('btn-cancel-add-task'),
+          inputTaskTitle: document.getElementById('input-task-title'),
+          inputTaskCategory: document.getElementById('input-task-category'),
+          inputTaskPhase: document.getElementById('input-task-phase'),
+          inputTaskPriority: document.getElementById('input-task-priority'),
+          inputTaskHours: document.getElementById('input-task-hours'),
+          inputTaskNote: document.getElementById('input-task-note'),
+          btnExportMd: document.getElementById('btn-export-md'),
+          resetSlot: document.getElementById('reset-slot'),
+          taskGroups: document.getElementById('task-groups'),
+          taskEmpty: document.getElementById('task-empty'),
+          spStatTotal: document.getElementById('sp-stat-total'),
+          spStatConfirmed: document.getElementById('sp-stat-confirmed'),
+          spStatApplied: document.getElementById('sp-stat-applied'),
+          spStatOffers: document.getElementById('sp-stat-offers'),
+          btnToggleAddSponsor: document.getElementById('btn-toggle-add-sponsor'),
+          formAddSponsor: document.getElementById('form-add-sponsor'),
+          btnCancelAddSponsor: document.getElementById('btn-cancel-add-sponsor'),
+          spInputCompany: document.getElementById('sp-input-company'),
+          spInputRole: document.getElementById('sp-input-role'),
+          spInputSoc: document.getElementById('sp-input-soc'),
+          spInputLicence: document.getElementById('sp-input-licence'),
+          spInputSalary: document.getElementById('sp-input-salary'),
+          spInputStage: document.getElementById('sp-input-stage'),
+          spInputNotes: document.getElementById('sp-input-notes'),
+          sponsorsBody: document.getElementById('sponsors-body'),
+          sponsorsEmpty: document.getElementById('sponsors-empty'),
+          btnExportCsv: document.getElementById('btn-export-csv')
+        };
+
+        // Populate dropdowns
+        CATEGORIES.forEach(function (cat) {
+          var opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = cat;
+          el.inputTaskCategory.appendChild(opt);
+        });
+        PHASES.forEach(function (ph) {
+          var opt = document.createElement('option');
+          opt.value = ph;
+          opt.textContent = ph;
+          el.inputTaskPhase.appendChild(opt);
+        });
+
+        function showToast(message) {
+          el.toastMsg.textContent = message;
+          el.toastMsg.classList.remove('hidden');
+          if (toastTimeout) clearTimeout(toastTimeout);
+          toastTimeout = setTimeout(function () {
+            el.toastMsg.classList.add('hidden');
+          }, 2600);
+        }
+
+        function parseHours(hoursStr) {
+          var num = parseFloat(String(hoursStr || '').replace(/[^0-9.]/g, ''));
+          return isNaN(num) ? 0 : num;
+        }
+
+        function getAllTasks() {
+          return PRELOADED_TASKS.concat(state.customTasks);
+        }
+
+        function isDeferredTask(task) {
+          return task.category === 'Deferred / Later' || task.phase === 'Deferred / Later';
+        }
+
+        function getPriorityDotColor(priority) {
+          if (priority === 'Critical') return 'bg-[#2563EB]';
+          if (priority === 'High') return 'bg-[#111827]';
+          if (priority === 'Medium') return 'bg-[#9CA3AF]';
+          return 'bg-[#D1D5DB]';
+        }
+
+        function updateProgress() {
+          var all = getAllTasks();
+          var activeTotal = 0;
+          var activeDone = 0;
+          var hrsRemaining = 0;
+
+          for (var i = 0; i < all.length; i++) {
+            var t = all[i];
+            if (isDeferredTask(t)) continue;
+            activeTotal += 1;
+            if (state.checked[t.id]) {
+              activeDone += 1;
+            } else {
+              hrsRemaining += parseHours(t.hours);
+            }
+          }
+
+          var pct = activeTotal === 0 ? 0 : Math.round((activeDone / activeTotal) * 100);
+          var hrsFormatted = (hrsRemaining % 1 === 0) ? String(hrsRemaining) : hrsRemaining.toFixed(1);
+          el.progressLabel.textContent = activeDone + ' of ' + activeTotal + ' active tasks done \u00b7 ' + hrsFormatted + ' hrs remaining';
+          el.progressFill.style.width = pct + '%';
+        }
+
+        function getGroups(allTasks) {
+          var names = state.sortMode === 'category'
+            ? CATEGORIES
+            : (state.sortMode === 'priority' ? PRIORITIES : PHASES);
+
+          return names.map(function (name) {
+            var items = allTasks.filter(function (t) {
+              if (state.sortMode === 'category') return t.category === name;
+              if (state.sortMode === 'priority') return t.priority === name;
+              return t.phase === name;
+            });
+            return { name: name, tasks: items };
+          });
+        }
+
+        function renderSortButtons() {
+          for (var i = 0; i < el.sortToggles.length; i++) {
+            var btn = el.sortToggles[i];
+            var active = btn.getAttribute('data-sort') === state.sortMode;
+            btn.className = active
+              ? 'sort-toggle text-[12px] font-medium px-2.5 py-1 rounded-md bg-white text-[#111827] border border-[#E5E7EB]'
+              : 'sort-toggle text-[12px] font-medium px-2.5 py-1 rounded-md text-[#6B7280] hover:text-[#111827] border border-transparent';
+          }
+        }
+
+        function renderFilterButtons() {
+          for (var i = 0; i < el.statusPills.length; i++) {
+            var pill = el.statusPills[i];
+            var active = pill.getAttribute('data-filter') === statusFilter;
+            pill.className = active
+              ? 'status-pill text-[12.5px] font-medium px-3 py-1 rounded-full bg-[#2563EB] text-white'
+              : 'status-pill text-[12.5px] font-medium px-3 py-1 rounded-full bg-[#F7F7F8] text-[#6B7280] hover:text-[#111827]';
+          }
+        }
+
+        function renderResetButton() {
+          el.resetSlot.innerHTML = '';
+          if (!confirmingReset) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'text-[13px] text-[#6B7280] hover:text-[#111827] px-2.5 py-1.5 rounded-lg';
+            btn.textContent = 'Reset';
+            btn.addEventListener('click', function () {
+              confirmingReset = true;
+              renderResetButton();
+            });
+            el.resetSlot.appendChild(btn);
+          } else {
+            var label = document.createElement('span');
+            label.className = 'text-[12px] text-[#6B7280]';
+            label.textContent = 'Reset all?';
+
+            var yesBtn = document.createElement('button');
+            yesBtn.type = 'button';
+            yesBtn.className = 'text-[12px] font-medium text-[#2563EB] hover:underline px-1';
+            yesBtn.textContent = 'Yes';
+            yesBtn.addEventListener('click', function () {
+              state = buildDefaultState();
+              openNotes = {};
+              confirmingReset = false;
+              saveState();
+              renderSortButtons();
+              renderResetButton();
+              renderChecklist();
+              renderSponsors();
+              showToast('Reset to defaults');
+            });
+
+            var cancelBtn = document.createElement('button');
+            cancelBtn.type = 'button';
+            cancelBtn.className = 'text-[12px] text-[#6B7280] hover:text-[#111827] px-1';
+            cancelBtn.textContent = 'Cancel';
+            cancelBtn.addEventListener('click', function () {
+              confirmingReset = false;
+              renderResetButton();
+            });
+
+            el.resetSlot.appendChild(label);
+            el.resetSlot.appendChild(yesBtn);
+            el.resetSlot.appendChild(cancelBtn);
+          }
+        }
+
+        function renderChecklist() {
+          updateProgress();
+          var all = getAllTasks();
+          var groups = getGroups(all);
+          var q = searchText.trim().toLowerCase();
+
+          el.taskGroups.innerHTML = '';
+          var visibleGroups = 0;
+
+          groups.forEach(function (group) {
+            if (group.tasks.length === 0) return;
+
+            var filtered = group.tasks.filter(function (t) {
+              var isDone = Boolean(state.checked[t.id]);
+              var isDef = isDeferredTask(t);
+              if (statusFilter === 'active' && (isDone || isDef)) return false;
+              if (statusFilter === 'done' && !isDone) return false;
+              if (statusFilter === 'deferred' && !isDef) return false;
+              if (q) {
+                var hay = (t.title + ' ' + (t.note || '') + ' ' + t.category + ' ' + t.phase + ' ' + t.priority).toLowerCase();
+                if (hay.indexOf(q) === -1) return false;
+              }
+              return true;
+            });
+
+            if (filtered.length === 0) return;
+            visibleGroups += 1;
+
+            var doneInGroup = group.tasks.reduce(function (sum, t) {
+              return sum + (state.checked[t.id] ? 1 : 0);
+            }, 0);
+
+            var isCollapsed = Boolean(state.collapsed[group.name]) && !q;
+
+            var section = document.createElement('section');
+            section.className = 'space-y-1';
+
+            var headerBtn = document.createElement('button');
+            headerBtn.type = 'button';
+            headerBtn.className = 'w-full flex items-center justify-between gap-3 py-1.5 border-b border-[#E5E7EB] text-left group';
+            headerBtn.setAttribute('aria-expanded', String(!isCollapsed));
+
+            var headerLeft = document.createElement('span');
+            headerLeft.className = 'flex items-center gap-2 min-w-0';
+
+            var svgNS = 'http://www.w3.org/2000/svg';
+            var chevron = document.createElementNS(svgNS, 'svg');
+            chevron.setAttribute('viewBox', '0 0 16 16');
+            chevron.setAttribute('fill', 'none');
+            chevron.setAttribute('stroke', 'currentColor');
+            chevron.setAttribute('stroke-width', '1.8');
+            chevron.setAttribute('stroke-linecap', 'round');
+            chevron.setAttribute('stroke-linejoin', 'round');
+            chevron.setAttribute('class', 'chevron w-3.5 h-3.5 text-[#6B7280] shrink-0' + (isCollapsed ? ' is-collapsed' : ''));
+            var path = document.createElementNS(svgNS, 'path');
+            path.setAttribute('d', 'M4 6l4 4 4-4');
+            chevron.appendChild(path);
+
+            var titleSpan = document.createElement('span');
+            titleSpan.className = 'text-[14px] font-semibold tracking-[-0.01em] text-[#111827] truncate';
+            titleSpan.textContent = group.name;
+
+            headerLeft.appendChild(chevron);
+            headerLeft.appendChild(titleSpan);
+
+            var countBadge = document.createElement('span');
+            countBadge.className = 'text-[11.5px] font-medium text-[#6B7280] bg-[#F7F7F8] border border-[#E5E7EB] rounded-full px-2 py-0.5 tabular-nums shrink-0';
+            countBadge.textContent = doneInGroup + ' / ' + group.tasks.length;
+
+            headerBtn.appendChild(headerLeft);
+            headerBtn.appendChild(countBadge);
+            headerBtn.addEventListener('click', function () {
+              state.collapsed[group.name] = !state.collapsed[group.name];
+              saveState();
+              renderChecklist();
+            });
+
+            section.appendChild(headerBtn);
+
+            if (!isCollapsed) {
+              var list = document.createElement('ul');
+              list.className = 'divide-y divide-[#F3F4F6]';
+
+              filtered.forEach(function (task) {
+                var isDone = Boolean(state.checked[task.id]);
+                var noteExpanded = Boolean(openNotes[task.id]);
+
+                var li = document.createElement('li');
+                li.className = 'py-2.5 px-1.5 rounded-lg hover:bg-[#F7F7F8]/70 transition-colors';
+
+                var row = document.createElement('div');
+                row.className = 'flex items-start gap-3';
+
+                var cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.checked = isDone;
+                cb.className = 'circle-checkbox mt-[2px]';
+                cb.setAttribute('aria-label', task.title);
+                cb.addEventListener('change', function () {
+                  if (cb.checked) {
+                    state.checked[task.id] = true;
+                  } else {
+                    delete state.checked[task.id];
+                  }
+                  saveState();
+                  renderChecklist();
+                });
+
+                var body = document.createElement('div');
+                body.className = 'flex-1 min-w-0';
+
+                var topRow = document.createElement('div');
+                topRow.className = 'flex flex-wrap sm:flex-nowrap items-start justify-between gap-2';
+
+                var titleBtn = document.createElement('button');
+                titleBtn.type = 'button';
+                titleBtn.className = 'text-left text-[14px] leading-[1.45] flex-1 min-w-[200px] ' +
+                  (isDone ? 'line-through text-[#6B7280] opacity-75' : 'text-[#111827]');
+                titleBtn.textContent = task.title;
+                titleBtn.addEventListener('click', function () {
+                  openNotes[task.id] = !openNotes[task.id];
+                  renderChecklist();
+                });
+
+                var meta = document.createElement('div');
+                meta.className = 'flex flex-wrap items-center gap-2 shrink-0 mt-[1px]';
+
+                // Secondary pill badge: Category when Chronological, Phase when Category/Priority
+                var shortPhase = task.phase.indexOf(':') !== -1 ? task.phase.split(':')[0] : task.phase;
+                var badgeText = state.sortMode === 'chronological' ? task.category : shortPhase;
+                var badge = document.createElement('span');
+                badge.className = 'text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#F7F7F8] border border-[#E5E7EB] text-[#6B7280] max-w-[190px] truncate';
+                badge.textContent = badgeText;
+                badge.title = state.sortMode === 'chronological' ? task.category : task.phase;
+                meta.appendChild(badge);
+
+                // Subtle priority dot + label
+                var priWrap = document.createElement('span');
+                priWrap.className = 'inline-flex items-center gap-1 text-[11.5px] text-[#6B7280] whitespace-nowrap';
+                var dot = document.createElement('span');
+                dot.className = 'w-1.5 h-1.5 rounded-full ' + getPriorityDotColor(task.priority);
+                var priText = document.createElement('span');
+                priText.textContent = task.priority;
+                priWrap.appendChild(dot);
+                priWrap.appendChild(priText);
+                meta.appendChild(priWrap);
+
+                // Est. hours pill
+                if (task.hours) {
+                  var hrsPill = document.createElement('span');
+                  hrsPill.className = 'text-[11px] font-medium text-[#6B7280] bg-[#F7F7F8] rounded px-1.5 py-0.5 tabular-nums whitespace-nowrap';
+                  hrsPill.textContent = task.hours;
+                  meta.appendChild(hrsPill);
+                }
+
+                // Expand button for notes
+                var expandBtn = document.createElement('button');
+                expandBtn.type = 'button';
+                expandBtn.className = 'text-[11.5px] font-medium text-[#2563EB] hover:underline whitespace-nowrap';
+                expandBtn.textContent = noteExpanded ? 'Hide' : 'Notes';
+                expandBtn.setAttribute('aria-expanded', String(noteExpanded));
+                expandBtn.addEventListener('click', function () {
+                  openNotes[task.id] = !openNotes[task.id];
+                  renderChecklist();
+                });
+                meta.appendChild(expandBtn);
+
+                // Delete button for custom tasks
+                if (task.isCustom) {
+                  var delBtn = document.createElement('button');
+                  delBtn.type = 'button';
+                  delBtn.className = 'text-[11.5px] text-[#6B7280] hover:text-[#111827] whitespace-nowrap';
+                  delBtn.textContent = 'Delete';
+                  delBtn.addEventListener('click', function () {
+                    state.customTasks = state.customTasks.filter(function (ct) {
+                      return ct.id !== task.id;
+                    });
+                    delete state.checked[task.id];
+                    delete openNotes[task.id];
+                    saveState();
+                    renderChecklist();
+                    showToast('Task deleted');
+                  });
+                  meta.appendChild(delBtn);
+                }
+
+                topRow.appendChild(titleBtn);
+                topRow.appendChild(meta);
+                body.appendChild(topRow);
+
+                if (noteExpanded) {
+                  var drawer = document.createElement('div');
+                  drawer.className = 'mt-2 text-[12.5px] leading-[1.55] text-[#6B7280] bg-[#F7F7F8] border border-[#E5E7EB] rounded-lg px-3 py-2';
+                  drawer.textContent = task.note ? task.note : 'No extra notes added yet.';
+                  body.appendChild(drawer);
+                }
+
+                row.appendChild(cb);
+                row.appendChild(body);
+                li.appendChild(row);
+                list.appendChild(li);
+              });
+
+              section.appendChild(list);
+            }
+
+            el.taskGroups.appendChild(section);
+          });
+
+          el.taskEmpty.classList.toggle('hidden', visibleGroups > 0);
+        }
+
+        function updateSponsorStats() {
+          var total = state.sponsors.length;
+          var confirmed = 0;
+          var applied = 0;
+          var interviewsOffers = 0;
+
+          state.sponsors.forEach(function (sp) {
+            if (sp.licence === 'Confirmed') confirmed += 1;
+            if (sp.stage === 'Applied' || sp.stage === 'Test') applied += 1;
+            if (sp.stage === 'Interview' || sp.stage === 'Offer') interviewsOffers += 1;
+          });
+
+          el.spStatTotal.textContent = String(total);
+          el.spStatConfirmed.textContent = String(confirmed);
+          el.spStatApplied.textContent = String(applied);
+          el.spStatOffers.textContent = String(interviewsOffers);
+        }
+
+        function renderSponsors() {
+          updateSponsorStats();
+          el.sponsorsBody.innerHTML = '';
+
+          if (state.sponsors.length === 0) {
+            el.sponsorsEmpty.classList.remove('hidden');
+            return;
+          }
+          el.sponsorsEmpty.classList.add('hidden');
+
+          state.sponsors.forEach(function (sp) {
+            var tr = document.createElement('tr');
+            tr.className = 'hover:bg-[#F7F7F8]/60';
+
+            var tdComp = document.createElement('td');
+            tdComp.className = 'py-2.5 px-3 font-medium text-[#111827]';
+            tdComp.textContent = sp.company;
+
+            var tdRole = document.createElement('td');
+            tdRole.className = 'py-2.5 px-3 text-[#111827]';
+            tdRole.textContent = sp.role;
+
+            var tdSoc = document.createElement('td');
+            tdSoc.className = 'py-2.5 px-2.5 text-[#6B7280] tabular-nums';
+            tdSoc.textContent = sp.soc || '-';
+
+            var tdLic = document.createElement('td');
+            tdLic.className = 'py-2 px-2.5';
+            var licSel = document.createElement('select');
+            licSel.className = 'w-full text-[12.5px] bg-white border border-[#E5E7EB] rounded-md px-2 py-1 text-[#111827]';
+            licSel.setAttribute('aria-label', 'Licence status for ' + sp.company);
+            LICENCE_OPTIONS.forEach(function (optVal) {
+              var o = document.createElement('option');
+              o.value = optVal;
+              o.textContent = optVal;
+              if (sp.licence === optVal) o.selected = true;
+              licSel.appendChild(o);
+            });
+            licSel.addEventListener('change', function () {
+              sp.licence = licSel.value;
+              saveState();
+              updateSponsorStats();
+            });
+            tdLic.appendChild(licSel);
+
+            var tdSal = document.createElement('td');
+            tdSal.className = 'py-2.5 px-2.5 text-[#6B7280] whitespace-nowrap';
+            tdSal.textContent = sp.salary || '-';
+
+            var tdStage = document.createElement('td');
+            tdStage.className = 'py-2 px-2.5';
+            var stageSel = document.createElement('select');
+            stageSel.className = 'w-full text-[12.5px] bg-white border border-[#E5E7EB] rounded-md px-2 py-1 text-[#111827]';
+            stageSel.setAttribute('aria-label', 'Stage for ' + sp.company);
+            STAGE_OPTIONS.forEach(function (optVal) {
+              var o = document.createElement('option');
+              o.value = optVal;
+              o.textContent = optVal;
+              if (sp.stage === optVal) o.selected = true;
+              stageSel.appendChild(o);
+            });
+            stageSel.addEventListener('change', function () {
+              sp.stage = stageSel.value;
+              saveState();
+              updateSponsorStats();
+            });
+            tdStage.appendChild(stageSel);
+
+            var tdNotes = document.createElement('td');
+            tdNotes.className = 'py-2.5 px-2.5 text-[12.5px] text-[#6B7280]';
+            tdNotes.textContent = sp.notes || '-';
+
+            var tdDel = document.createElement('td');
+            tdDel.className = 'py-2.5 px-2.5 text-right';
+            var delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'text-[12px] text-[#6B7280] hover:text-[#111827]';
+            delBtn.textContent = 'Delete';
+            delBtn.addEventListener('click', function () {
+              state.sponsors = state.sponsors.filter(function (row) {
+                return row.id !== sp.id;
+              });
+              saveState();
+              renderSponsors();
+              showToast('Company removed');
+            });
+            tdDel.appendChild(delBtn);
+
+            tr.appendChild(tdComp);
+            tr.appendChild(tdRole);
+            tr.appendChild(tdSoc);
+            tr.appendChild(tdLic);
+            tr.appendChild(tdSal);
+            tr.appendChild(tdStage);
+            tr.appendChild(tdNotes);
+            tr.appendChild(tdDel);
+            el.sponsorsBody.appendChild(tr);
+          });
+        }
+
+        // Tab navigation
+        for (var i = 0; i < el.navTabs.length; i++) {
+          (function (tabBtn) {
+            tabBtn.addEventListener('click', function () {
+              activeTab = tabBtn.getAttribute('data-tab');
+              for (var j = 0; j < el.navTabs.length; j++) {
+                var b = el.navTabs[j];
+                var isCurrent = b === tabBtn;
+                b.className = isCurrent
+                  ? 'nav-tab pb-2.5 text-[13.5px] font-medium border-b-2 border-[#2563EB] text-[#2563EB]'
+                  : 'nav-tab pb-2.5 text-[13.5px] font-medium border-b-2 border-transparent text-[#6B7280] hover:text-[#111827]';
+              }
+              el.panelChecklist.classList.toggle('hidden', activeTab !== 'checklist');
+              el.panelSponsors.classList.toggle('hidden', activeTab !== 'sponsors');
+              el.panelVisa.classList.toggle('hidden', activeTab !== 'visa');
+            });
+          })(el.navTabs[i]);
+        }
+
+        // Status filter pills
+        for (var p = 0; p < el.statusPills.length; p++) {
+          (function (pill) {
+            pill.addEventListener('click', function () {
+              statusFilter = pill.getAttribute('data-filter');
+              renderFilterButtons();
+              renderChecklist();
+            });
+          })(el.statusPills[p]);
+        }
+
+        // Sort toggles
+        for (var s = 0; s < el.sortToggles.length; s++) {
+          (function (btn) {
+            btn.addEventListener('click', function () {
+              state.sortMode = btn.getAttribute('data-sort');
+              saveState();
+              renderSortButtons();
+              renderChecklist();
+            });
+          })(el.sortToggles[s]);
+        }
+
+        // Search input
+        el.taskSearch.addEventListener('input', function () {
+          searchText = el.taskSearch.value;
+          renderChecklist();
+        });
+
+        // Add task form
+        el.btnToggleAddTask.addEventListener('click', function () {
+          var isHidden = el.formAddTask.classList.contains('hidden');
+          el.formAddTask.classList.toggle('hidden', !isHidden);
+          if (isHidden) el.inputTaskTitle.focus();
+        });
+
+        el.btnCancelAddTask.addEventListener('click', function () {
+          el.formAddTask.reset();
+          el.formAddTask.classList.add('hidden');
+        });
+
+        el.formAddTask.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var title = el.inputTaskTitle.value.trim();
+          if (!title) {
+            el.inputTaskTitle.focus();
+            return;
+          }
+          var rawHours = el.inputTaskHours.value.trim();
+          var hrsVal = rawHours ? (rawHours.toLowerCase().indexOf('h') === -1 ? rawHours + 'h' : rawHours) : '0h';
+
+          var newTask = {
+            id: 'c-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
+            title: title,
+            category: el.inputTaskCategory.value,
+            phase: el.inputTaskPhase.value,
+            priority: el.inputTaskPriority.value,
+            hours: hrsVal,
+            note: el.inputTaskNote.value.trim(),
+            done: false,
+            isCustom: true
+          };
+
+          state.customTasks.push(newTask);
+          delete state.collapsed[newTask.phase];
+          delete state.collapsed[newTask.category];
+          delete state.collapsed[newTask.priority];
+          saveState();
+
+          el.formAddTask.reset();
+          el.formAddTask.classList.add('hidden');
+          renderChecklist();
+          showToast('Task added');
+        });
+
+        // Export Markdown
+        el.btnExportMd.addEventListener('click', function () {
+          var groups = getGroups(getAllTasks());
+          var modeLabel = state.sortMode === 'chronological'
+            ? 'Chronological'
+            : (state.sortMode === 'category' ? 'By Category' : 'By Priority');
+          var lines = ['# Marketing Analytics To-Do (' + modeLabel + ')', ''];
+          var count = 0;
+
+          groups.forEach(function (group) {
+            if (group.tasks.length === 0) return;
+            lines.push('## ' + group.name);
+            group.tasks.forEach(function (t) {
+              count += 1;
+              var mark = state.checked[t.id] ? 'x' : ' ';
+              lines.push('- [' + mark + '] ' + t.title + ' (' + t.priority + ', ' + t.hours + ')');
+            });
+            lines.push('');
+          });
+
+          var md = lines.join('\n').trim() + '\n';
+
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = md;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          } catch (err) {
+            // Ignore clipboard fallback error
+          }
+
+          try {
+            var blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'marketing_analytics_todo.md';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+          } catch (err) {
+            // Ignore download fallback error
+          }
+
+          showToast('Exported ' + count + ' tasks (.md)');
+        });
+
+        // Add sponsor form
+        el.btnToggleAddSponsor.addEventListener('click', function () {
+          var isHidden = el.formAddSponsor.classList.contains('hidden');
+          el.formAddSponsor.classList.toggle('hidden', !isHidden);
+          if (isHidden) el.spInputCompany.focus();
+        });
+
+        el.btnCancelAddSponsor.addEventListener('click', function () {
+          el.formAddSponsor.reset();
+          el.formAddSponsor.classList.add('hidden');
+        });
+
+        el.formAddSponsor.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var company = el.spInputCompany.value.trim();
+          var role = el.spInputRole.value.trim();
+          if (!company) {
+            el.spInputCompany.focus();
+            return;
+          }
+          if (!role) {
+            el.spInputRole.focus();
+            return;
+          }
+          state.sponsors.unshift({
+            id: 'sp-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
+            company: company,
+            role: role,
+            soc: el.spInputSoc.value.trim(),
+            licence: el.spInputLicence.value,
+            salary: el.spInputSalary.value.trim(),
+            stage: el.spInputStage.value,
+            notes: el.spInputNotes.value.trim()
+          });
+          saveState();
+          el.formAddSponsor.reset();
+          el.spInputLicence.value = 'Check';
+          el.spInputStage.value = 'Researching';
+          el.formAddSponsor.classList.add('hidden');
+          renderSponsors();
+          showToast('Company added');
+        });
+
+        // Export CSV
+        el.btnExportCsv.addEventListener('click', function () {
+          function csvCell(val) {
+            var str = String(val || '');
+            return '"' + str.replace(/"/g, '""') + '"';
+          }
+          var rows = ['Company,Role Title,SOC Code,Licence Status,Salary,Stage,Notes'];
+          state.sponsors.forEach(function (sp) {
+            rows.push([
+              csvCell(sp.company),
+              csvCell(sp.role),
+              csvCell(sp.soc),
+              csvCell(sp.licence),
+              csvCell(sp.salary),
+              csvCell(sp.stage),
+              csvCell(sp.notes)
+            ].join(','));
+          });
+          try {
+            var blob = new Blob([rows.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'uk_sponsors_tracker.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Sponsors CSV exported');
+          } catch (err) {
+            showToast('Could not export CSV');
+          }
+        });
+
+        // Initial render
+        renderSortButtons();
+        renderFilterButtons();
+        renderResetButton();
+        renderChecklist();
+        renderSponsors();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

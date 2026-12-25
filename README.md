@@ -1,25 +1,12 @@
-# shivamsharma.co — my room
+# shivamsharma.co
 
-The homepage is an illustrated bedroom. Click an object to zoom into it:
+Shivam Sharma's portfolio, hosted on GitHub Pages. There is no build step.
 
-| Object        | Page                     |
-|---------------|--------------------------|
-| Bookshelf     | Books I've read (`#/books`) |
-| PC            | Video games (`#/games`)  |
-| TV            | Movies & TV (`#/watching`) |
-| Record player | Music (`#/music`)        |
-| Corkboard     | About me + contact (`#/about`) |
+All homepage content is in `index.html`. It currently has bare reading styles
+only; the visual design hasn't been done yet.
 
-The old professional portfolio lives at [`/work/`](work/).
+## Still to add
 
-## Adding stuff
-
-Everything (books, games, movies, shows, albums, about text) is in **`js/data.js`**.
-Edit it, commit, push — no build step.
-
-## Files
-
-- `index.html` — the room illustration (inline SVG) and page shells
-- `css/room.css` — all styles
-- `js/room.js` — zoom transitions, routing, page rendering
-- `js/data.js` — your content
+- Projects: status, results and links for each one as it is finished
+- MSc consultancy project, once delivered
+- CV download, once there is a PDF

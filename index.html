@@ -358,11 +358,13 @@ function wave(t){lag+=Math.min(.05,(t-rl)/1000);rl=t;const b=sp.getBoundingClien
  let e=0;sk.forEach((i,k)=>{e+=Math.abs(Y[k]-T[k])+Math.abs(V[k])*.05;i.style.transform=`translate3d(0,${-Y[k].toFixed(2)}px,0) rotate(${(V[k]*.012).toFixed(2)}deg)`});
  ra=e>.2||waves.length||hist.length&&t-hist[hist.length-1].t<950?requestAnimationFrame(wave):0;if(!ra&&!on)sk.forEach((i,k)=>{i.style.transform='';Y[k]=V[k]=0})}
 const stir=()=>{if(!ra&&!calm){rl=performance.now();lag=0;ra=requestAnimationFrame(wave)}},mark=(x,y,o)=>{on=o;hist.push({t:performance.now(),x,y,on:o});stir()},drop=(x,y)=>{waves.push({t:performance.now(),x,y});stir()};
-$('#end').addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const b=sp.getBoundingClientRect(),o=e.clientY>b.top-70&&e.clientY<b.bottom+50;if(o||on)mark(e.clientX,e.clientY,o)});
-$('#end').addEventListener('pointerleave',e=>{if(on)mark(e.clientX,e.clientY,false)});
-sp.addEventListener('click',e=>drop(e.clientX,e.clientY));
+/* the mouse waits until the opening ripple has run its course */
+let free=calm,last=null;const over=y=>{const b=sp.getBoundingClientRect();return y>b.top-70&&y<b.bottom+50};
+$('#end').addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;last=[e.clientX,e.clientY];if(!free)return;const o=over(e.clientY);if(o||on)mark(e.clientX,e.clientY,o)});
+$('#end').addEventListener('pointerleave',e=>{last=null;if(on)mark(e.clientX,e.clientY,false)});
+sp.addEventListener('click',e=>{if(free)drop(e.clientX,e.clientY)});
 /* one ripple by itself when the row first comes into view */
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();const b=sp.getBoundingClientRect();drop(b.left,b.top+b.height/2)}},{threshold:.7}).observe(sp);
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();const b=sp.getBoundingClientRect();drop(b.left,b.top+b.height/2);setTimeout(()=>{free=true;if(last&&over(last[1])){hist=[{t:0,x:last[0],y:last[1],on:false}];mark(last[0],last[1],true)}},300+95*(getComputedStyle(sp).gridTemplateColumns.split(' ').length-1)+60)}},{threshold:.7}).observe(sp);
 
 /* the weekly report: the visitor is the person who approves it */
 const wf=$('#wf');new IntersectionObserver(e=>wf.classList.toggle('go',e[0].isIntersecting)).observe(wf);

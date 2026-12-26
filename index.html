@@ -184,15 +184,13 @@ h1 span{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){#trip{height:auto;padding:16vh 0}#trip>div{position:static;height:auto}#trip .top{position:static;margin-left:var(--g)}#her,#line{display:none}#road{position:static;display:grid;width:auto;gap:9vh;padding:9vh var(--g) 0}.stop{width:auto;height:auto;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px 24px;max-width:760px}.stop .think2,.stop .ob,.stop .ft,.stop .how{position:static;width:auto}.stop .ft{display:grid;gap:14px;padding:0}.stop .job{width:auto}.stop .ob{width:100%;grid-area:1/2/3/3;align-self:end}}
 nav.up:not(:focus-within){mix-blend-mode:normal}
 @media(max-height:560px){.scr#top{min-height:0;height:100svh}#flow{inset:38px var(--g) 98px}.st>p{font-size:13px;top:calc(100% + 4px)}.scr#top .t{flex-direction:row;justify-content:space-between;align-items:end;gap:24px}.scr#top h1{font-size:clamp(19px,2.5vw,30px);max-width:17em}.scr#top #sell{display:flex!important;align-items:center;gap:14px}#sell>p{display:none}#pick{margin:0}#pick button{width:44px;height:40px}}
-/* hover, light: thoughts, tools, links, and the row at the end */
-#thought{position:fixed;left:0;top:0;z-index:8;pointer-events:none;background:#fff;padding:3px 8px 5px;max-width:11em;text-align:center;font:italic clamp(19px,1.6vw,25px)/1.1 "Sorts Mill Goudy",Georgia,serif;letter-spacing:-.01em;opacity:0;transition:opacity .2s}#thought.on{opacity:1}
-.any .h:not(.on) img:not(.px){opacity:.3}.st.any .im:not(.on):not(.no) img:not(.px){opacity:.35}
+/* hover, light: tools, links, and the row at the end */
 .say b[data-s]{cursor:default;outline:0;transition:background .2s,color .2s}.say b[data-s].on{background:#0b0b0b;color:#fff}
 #hi #tool{grid-column:3/12;margin-top:calc(22px - 14vh);min-height:1.5em;font-size:17px}
 main a,#stop,#again,.act button{text-decoration:none;border:0;padding:.08em .16em;margin-inline:-.16em;background:linear-gradient(var(--o),var(--o)) 0 100%/100% 1.5px no-repeat;transition:background-size .25s,color .25s}
 @media(hover:hover){main a:hover,#stop:hover,#again:hover,.act button:hover{background-size:100% 100%;color:#0b0b0b;opacity:1}}
 main a:focus-visible,#stop:focus-visible,#again:focus-visible,.act button:focus-visible{background-size:100% 100%;color:#0b0b0b}
-.strip img{transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.strip img{will-change:transform}
 @media(max-width:760px){#hi #tool{grid-column:1/-1;margin-top:-16px!important}}
 </style>
 </head>
@@ -296,7 +294,7 @@ const C=[{o:1,n:'boots',d:'more boots',w:'Someone with six pairs already',a:[0,3
 {o:6,n:'perfume',d:'another perfume',w:'Someone who forgot the date',a:[11,30,16],q:'“It’s tomorrow and I’ve got nothing”',ad:'Looks like you planned it',dr:['Smell the future','It is a bottle.'],k:'mail',p:'Email, 23 December',s:'There’s still time'},
 {o:12,n:'a very big hat',d:'a hat this big',w:'Someone going on a family holiday',a:[15,36,39],q:'“I’d just like an hour to myself”',ad:'Do not disturb, but a hat',dr:['Unlock your shade','Hat.'],k:'wall',p:'Poster, airport departures'},
 {o:17,n:'a coffee pot',d:'a nicer coffee pot',w:'Someone who isn’t a morning person',a:[16,29,30],q:'“Please don’t talk to me yet”',ad:'Buys you ten quiet minutes',dr:['Redefine your morning','Holds liquid.'],k:'phone',p:'Instagram story, 6.45am'}];
-const fl=$('#flow');let ci=0,T=[],wires=[],who1=null;const th=document.createElement('p');
+const fl=$('#flow');let ci=0,T=[],wires=[];
 $('#pick').innerHTML=C.map((c,i)=>`<button aria-label="Sell ${c.n}" data-i="${i}"><img src="img/o${c.o}.webp" alt=""></button>`).join('');
 $('#pick').onclick=e=>{const b=e.target.closest('button');if(b){auto=false;campaign(+b.dataset.i)}};
 let auto=true,fseen=true;
@@ -321,7 +319,7 @@ function draw(i,full){const c=C[i],S=fl.S,st=(k,h,l)=>`<div class="st" style="le
  document.querySelectorAll('#pick button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));if(full)finish(i)}
 const parts=()=>[fl.querySelectorAll('.st'),fl.querySelectorAll('path')];
 function finish(){const[s,w]=parts();s.forEach(e=>e.classList.add('on'));w.forEach(e=>e.style.strokeDashoffset=0);fl.querySelector('.fin').classList.add('in');s[1].querySelectorAll('.im').forEach(e=>e.classList.remove('no'))}
-function campaign(i){hush();T.forEach(clearTimeout);T=[];ci=i;if(calm){draw(i,true);return}draw(i);const[s,w]=parts(),at=(t,f)=>T.push(setTimeout(f,t));
+function campaign(i){T.forEach(clearTimeout);T=[];ci=i;if(calm){draw(i,true);return}draw(i);const[s,w]=parts(),at=(t,f)=>T.push(setTimeout(f,t));
  const run=k=>{w[k].animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:600,fill:'forwards',easing:'ease-in-out'})};
  at(60,()=>s[0].classList.add('on'));at(800,()=>run(0));at(1350,()=>s[1].classList.add('on'));s[1].querySelectorAll('.im').forEach((e,k)=>at(1600+k*200,()=>e.classList.remove('no')));
  at(2700,()=>run(1));at(3250,()=>s[2].classList.add('on'));at(4900,()=>run(2));const dr=fl.querySelectorAll('.dr');at(5450,()=>{s[3].classList.add('on');dr[0].classList.add('in');who('AI’s first idea')});const who=t=>fl.querySelector('.who').textContent=t;at(6250,()=>dr[0].classList.add('x'));at(6750,()=>{dr[1].classList.add('in');who('AI’s second idea')});at(7450,()=>dr[1].classList.add('x'));at(7950,()=>{fl.querySelector('.fin').classList.add('in');who('My idea')});at(8900,()=>run(3));at(9450,()=>s[4].classList.add('on'));
@@ -340,25 +338,26 @@ function walk(t){if(calm)return;const b=tr.getBoundingClientRect();if(b.bottom<0
  st5.forEach((e,j)=>e.style.opacity=cl(1.15-Math.abs(j-a)*1.5))}
 addEventListener('resize',()=>{M=at5=null});
 
-/* what each of them would say out loud */
-const TH={16:'“Is there a student discount?”',36:'“It was on offer.”',0:'“I’m just looking.”',11:'“I’ve been busy.”',15:'“I’m ignoring you.”',30:'“I’ll think about it.”',29:'“I came in for socks.”',39:'“The usual, please.”'};
-th.id='thought';th.setAttribute('aria-hidden','true');document.body.append(th);
-function hush(){if(!who1)return;who1.classList.remove('on');who1.closest('.any')?.classList.remove('any');who1=null;th.classList.remove('on')}
-function think(e){if(e===who1)return;hush();const q=TH[(e.querySelector('img').src.match(/h(\d+)\.webp/)||[])[1]];if(!q||e.classList.contains('no'))return;
- who1=e;e.classList.add('on');e.parentElement.classList.add('any');th.textContent=q;const b=(e.querySelector('.hd')||e).getBoundingClientRect(),w=th.offsetWidth,h=th.offsetHeight;
- th.style.transform=`translate(${Math.max(8,Math.min(innerWidth-w-8,b.left+b.width/2-w/2))}px,${Math.max(8,b.top-h-6)}px)`;th.classList.add('on')}
-const face=t=>t.closest?.('#sort .h,#flow .st:nth-of-type(2) .im');
-addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const f=face(e.target);f?think(f):hush()});
-addEventListener('click',e=>{const f=face(e.target);f&&f!==who1?think(f):matchMedia('(hover:none)').matches&&hush()});
-addEventListener('scroll',hush,{passive:true});document.documentElement.addEventListener('pointerleave',hush);
-
 /* the boxed tools explain themselves */
 const tl=$('#tool'),bs=document.querySelectorAll('.say b[data-s]'),tell=b=>{bs.forEach(x=>x.classList.toggle('on',x===b));tl.textContent=b?b.dataset.s:''};
 bs.forEach(b=>{b.onpointerenter=e=>e.pointerType!=='touch'&&tell(b);b.onpointerleave=e=>e.pointerType!=='touch'&&tell();b.onfocus=()=>tell(b);b.onblur=()=>tell()});
 
-/* a ripple along the last row */
-const sp=$('.strip'),sk=[...sp.children],rip=e=>{if(calm)return;const b=sp.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,o=sp.offsetLeft,u=sp.offsetTop,g=sk[0].offsetWidth*1.05;sk.forEach(i=>{const dx=x-(i.offsetLeft-o+i.offsetWidth/2),dy=Math.max(0,Math.abs(y-(i.offsetTop-u+i.offsetHeight/2))-i.offsetHeight*.7);i.style.transform=`translateY(${-Math.exp(-(dx*dx+dy*dy*4)/(g*g))*18}px)`})};
-sp.addEventListener('pointermove',rip);sp.addEventListener('pointerdown',rip);['pointerleave','pointercancel'].forEach(n=>sp.addEventListener(n,()=>sk.forEach(i=>i.style.transform='')));
+/* the last row: each piece follows the mouse a beat later the further away it is, so the lift runs along as a ripple */
+const sp=$('.strip'),sk=[...sp.children],N=sk.length,Y=Array(N).fill(0),V=Array(N).fill(0);let hist=[],waves=[],on=false,rl=0,ra=0,lag=0;
+function wave(t){lag+=Math.min(.05,(t-rl)/1000);rl=t;const b=sp.getBoundingClientRect(),w=sk[0].offsetWidth,P=sk[1].offsetLeft-sk[0].offsetLeft,A=Math.min(62,w*.46);
+ while(hist.length>1&&hist[1].t<t-900)hist.shift();waves=waves.filter(q=>t-q.t<1800);
+ const T=sk.map(i=>{const x=b.left+i.offsetLeft-sp.offsetLeft+i.offsetWidth/2,y=b.top+i.offsetTop-sp.offsetTop+i.offsetHeight/2,far=(p)=>Math.hypot((p.x-x)/P,Math.abs(p.y-y)>i.offsetHeight?1.2:0);let v=0;
+  const now=hist[hist.length-1];if(now){const t0=t-far(now)*85;let h=hist[0];for(const q of hist)if(q.t<=t0)h=q;if(h.on){const d=far(h);v=Math.exp(-d*d*.55)}}
+  for(const q of waves){const k=(t-q.t-far(q)*95)/300;if(k>0&&k<1)v=Math.max(v,Math.sin(k*Math.PI)*Math.max(.35,1-far(q)*.08))}return v*A});
+ for(;lag>=.004;lag-=.004)for(let i=0;i<N;i++){V[i]+=((T[i]-Y[i])*230-V[i]*17)*.004;Y[i]+=V[i]*.004}
+ let e=0;sk.forEach((i,k)=>{e+=Math.abs(Y[k]-T[k])+Math.abs(V[k])*.05;i.style.transform=`translate3d(0,${-Y[k].toFixed(2)}px,0) rotate(${(V[k]*.012).toFixed(2)}deg)`});
+ ra=e>.2||waves.length||hist.length&&t-hist[hist.length-1].t<950?requestAnimationFrame(wave):0;if(!ra&&!on)sk.forEach((i,k)=>{i.style.transform='';Y[k]=V[k]=0})}
+const stir=()=>{if(!ra&&!calm){rl=performance.now();lag=0;ra=requestAnimationFrame(wave)}},mark=(x,y,o)=>{on=o;hist.push({t:performance.now(),x,y,on:o});stir()},drop=(x,y)=>{waves.push({t:performance.now(),x,y});stir()};
+$('#end').addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const b=sp.getBoundingClientRect(),o=e.clientY>b.top-70&&e.clientY<b.bottom+50;if(o||on)mark(e.clientX,e.clientY,o)});
+$('#end').addEventListener('pointerleave',e=>{if(on)mark(e.clientX,e.clientY,false)});
+sp.addEventListener('click',e=>drop(e.clientX,e.clientY));
+/* one ripple by itself when the row first comes into view */
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();const b=sp.getBoundingClientRect();drop(b.left,b.top+b.height/2)}},{threshold:.7}).observe(sp);
 
 /* the weekly report: the visitor is the person who approves it */
 const wf=$('#wf');new IntersectionObserver(e=>wf.classList.toggle('go',e[0].isIntersecting)).observe(wf);

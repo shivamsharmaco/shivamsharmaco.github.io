@@ -2,6 +2,14 @@
 
 Shivam Sharma's portfolio, hosted on GitHub Pages. There is no build step.
 
-The homepage is a "coming soon" page. Entering the PIN decrypts a preview of
-the new site. Its readable source is `index.html` on the branch
-`claude/adoring-cerf-lya4un`; edit it there, not here.
+- `index.html`: the whole homepage (content, styles and script)
+- `img/`: cut-outs. `h` are heads and `o` are objects; `p` and `q` are their pixelated versions
+
+Portraits and objects are from The Metropolitan Museum of Art (public domain, CC0).
+
+## Still to add
+
+- Shivam's own ad lines for the opening (`ad:` in the product list in the script)
+- Projects: results and links for each one as it is finished
+- MSc consultancy project, once delivered
+- CV download, once there is a PDF

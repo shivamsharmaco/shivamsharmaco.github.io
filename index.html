@@ -364,7 +364,7 @@ $('#end').addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;l
 $('#end').addEventListener('pointerleave',e=>{last=null;if(on)mark(e.clientX,e.clientY,false)});
 sp.addEventListener('click',e=>{if(free)drop(e.clientX,e.clientY)});
 /* one ripple by itself when the row first comes into view */
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();const b=sp.getBoundingClientRect();drop(b.left,b.top+b.height/2);setTimeout(()=>{free=true;if(last&&over(last[1])){hist=[{t:0,x:last[0],y:last[1],on:false}];mark(last[0],last[1],true)}},300+95*(getComputedStyle(sp).gridTemplateColumns.split(' ').length-1)+60)}},{threshold:.7}).observe(sp);
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();const b=sp.getBoundingClientRect();drop(b.left,b.top+b.height/2);setTimeout(()=>{free=true;if(last&&over(last[1])){hist=[{t:0,x:last[0],y:last[1],on:false}];mark(last[0],last[1],true)}},300+95*(getComputedStyle(sp).gridTemplateColumns.split(' ').length-1)+560)}},{threshold:.7}).observe(sp);
 
 /* the weekly report: the visitor is the person who approves it */
 const wf=$('#wf');new IntersectionObserver(e=>wf.classList.toggle('go',e[0].isIntersecting)).observe(wf);

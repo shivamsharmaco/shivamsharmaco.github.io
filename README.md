@@ -9,7 +9,6 @@ Portraits and objects are from The Metropolitan Museum of Art (public domain, CC
 
 ## Still to add
 
-- Shivam's own ad lines for the opening (`ad:` in the product list in the script)
 - Projects: results and links for each one as it is finished
 - MSc consultancy project, once delivered
 - CV download, once there is a PDF

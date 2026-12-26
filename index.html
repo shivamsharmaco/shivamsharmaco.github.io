@@ -104,7 +104,7 @@ button{font:inherit;color:inherit;background:none;border:0;border-bottom:1px sol
  .scr .t{gap:14px}.scr .t>div:last-child{display:none}
  code,#ask code{font-size:14px}#ask{min-height:176px;align-content:start}
  .half{grid-column:span 6!important}.g>.half+.half{margin-top:0!important}.g.ab{gap:0 12px;grid-template-columns:repeat(12,minmax(0,1fr))}
- .ad p{inset:10px 10px auto;font-size:20px}.cnt span{display:block}.cnt{display:block}.vote .go{font-size:15px;padding:15px 6px}
+ .ad p{inset:10px 10px auto;font-size:20px}.cnt span{display:block}.cnt{display:block}.vote .cnt>span{display:table}
  .see{margin-inline:18%}.g>.see+.see{margin-top:110px!important}
  #groups .p{top:9vh}#sort .gl{font-size:13px;width:auto}#sort .gl span{display:none}
  .cover p{font-size:12.6vw}.strip{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -158,10 +158,10 @@ h1 span{white-space:nowrap}
 /* one customer, five moments */
 #sort .gl{width:17em}
 .vote{appearance:none;border:0;padding:0;text-align:left;display:block;width:100%;cursor:pointer}.vote:hover{color:inherit}
-.vote .go{display:block;background:#0b0b0b;color:#fff;text-align:center;font-size:17px;line-height:1.2;padding:17px 10px;transition:background .2s,color .2s}.vote .ad img{transition:translate .35s cubic-bezier(.3,1.5,.5,1)}
-.vote .go{box-shadow:inset 0 0 0 1.5px #0b0b0b}#ab:has([aria-pressed=true]) .vote[aria-pressed=false] .go{background:#fff;color:#0b0b0b}.vote:focus-visible{outline:3px solid #0b0b0b;outline-offset:4px}
-@media(hover:hover){.vote[aria-pressed=false]:hover .go{background:#fff;color:#0b0b0b}#ab:has([aria-pressed=true]) .vote[aria-pressed=false]:hover .go{background:#0b0b0b;color:#fff}.vote:hover .ad img{translate:0 -12px}}.vote:active .go{scale:.985}
-#ab .q{grid-column:1/-1;font-size:clamp(26px,2.5vw,38px);line-height:1.1;letter-spacing:-.025em;margin-bottom:26px}#pickd:empty{display:none}
+.vote .ad img{transition:translate .35s cubic-bezier(.3,1.5,.5,1)}.vote .cnt{align-items:baseline;padding-top:12px}
+.vote .go{font-size:17px;padding:.08em .16em;margin-left:-.16em;background:linear-gradient(var(--o),var(--o)) 0 100%/100% 1.5px no-repeat;transition:background-size .25s}.vote[aria-pressed=true] .go{background-size:100% 100%}.vote:focus-visible{outline:2px solid #0b0b0b;outline-offset:6px}
+@media(hover:hover){.vote:hover .go{background-size:100% 100%}.vote:hover .ad img{translate:0 -10px}}
+#pickd:empty{display:none}
 @media(max-width:760px){
  .pl.phone{border-width:3px;border-radius:11px}
 }
@@ -196,7 +196,7 @@ main a,#stop,#again,.act button{text-decoration:none;border:0;padding:.08em .16e
 main a:focus-visible,#stop:focus-visible,#again:focus-visible,.act button:focus-visible{background-size:100% 100%;color:#0b0b0b}
 .strip img{will-change:transform}
 @media(max-width:760px){#hi #tool{grid-column:1/-1;margin-top:-16px!important}}
-@media(max-width:760px){#ab .half{margin-top:0!important}.ad p{font-size:min(20px,4.9vw)}}
+@media(max-width:760px){#ab .half{margin-top:0!important}.side2{display:contents}.side2>*{grid-column:1/-1;margin-top:14px!important}.side2>h2{order:-1;margin:0 0 18px!important}.ad p{font-size:min(20px,4.9vw)}}
 </style>
 </head>
 <body>
@@ -230,10 +230,9 @@ main a:focus-visible,#stop:focus-visible,#again:focus-visible,.act button:focus-
 <section id="trip"><div><div class="p top"><h2>I start with the person, not the channel</h2><p>One customer, one pair of boots, five moments. The numbers are made up.</p></div><div id="line"></div><div id="her" aria-hidden="true"><img loading="lazy" decoding="async" src="img/h36.webp" alt=""><img loading="lazy" decoding="async" class="px" src="img/p36.png" alt=""></div><div id="road"><div class="stop"><p class="think2">“Nice boots. Anyway.”</p><img loading="lazy" decoding="async" class="ob" src="img/o1.webp" alt=""><div class="ft"><p class="job"><b>She sees them</b> <span>Be worth stopping for. One picture, one thought, no list of features.</span><span style="opacity:.55">Paid social</span></p><p class="how"><span>The idea’s mine: tease her for looking twice. Then I <b>prompt AI</b> for ways to say it.</span><span class="dl"><span class="pr">“She’s pretending not to care. Be cheeky. Never say style.”</span><s>Step into style</s><br>You’ve looked at these twice</span></p></div></div><div class="stop"><p class="think2">“But are they comfy?”</p><img loading="lazy" decoding="async" class="ob" src="img/o1.webp" alt=""><div class="ft"><p class="job"><b>She looks them up</b> <span>Answer the thing she’s actually worried about, before she has to ask.</span><span style="opacity:.55">Product page, reviews, search</span></p><p class="how"><b>Python</b> <span>reads every review and counts the worries.</span><span class="bars"><span>comfy?</span><i style="width:100%"></i><span>214</span><span>true to size?</span><i style="width:45%"></i><span>96</span><span>colour</span><i style="width:19%"></i><span>41</span></span></p></div></div><div class="stop"><p class="think2">“How much for delivery?”</p><img loading="lazy" decoding="async" class="ob" src="img/o15.webp" alt=""><div class="ft"><p class="job"><b>She nearly buys</b> <span>Don’t shout louder. Fix what put her off, then remind her once.</span><span style="opacity:.55">Checkout, one email</span></p><p class="how"><b>SQL</b> <span>finds where people gave up.</span><span class="bars"><span>basket</span><i style="width:100%"></i><span>120</span><span>delivery</span><i style="width:98%"></i><span>118</span><span>paid</span><i style="width:43%"></i><span>52</span></span></p></div></div><div class="stop"><p class="think2">“Where have these been all my life?”</p><img loading="lazy" decoding="async" class="ob" src="img/o1.webp" alt=""><div class="ft"><p class="job"><b>She wears them</b> <span>Say thank you. Don’t try to sell her anything today.</span><span style="opacity:.55">A good follow-up</span></p><p class="how"><b>Python, SQL and AI</b> <span>get the day off.</span></p></div></div><div class="stop"><p class="think2">“I wonder if they do them in green.”</p><img loading="lazy" decoding="async" class="ob" src="img/o2.webp" alt=""><div class="ft"><p class="job"><b>She comes back</b> <span>Now show her the green ones.</span><span style="opacity:.55">Email, to her and not to everyone</span></p><p class="how"><span><b>SQL</b> finds who bought the navy pair. I write the email, and <b>n8n</b> sends it the day green arrives.</span><span class="dl">“They come in green now.”</span></p></div></div></div></div></section>
 
 <section class="g ab" style="padding-block:22vh 24vh" id="ab">
-<h2 class="q">Same boots. Which ad would you stop for?</h2>
-<div class="half" style="grid-column:1/5"><button class="vote" data-v="A" aria-pressed="false"><div class="ad"><img loading="lazy" decoding="async" src="img/o1.webp" alt="Navy buckled boot"><p>Free delivery, this week only</p></div><span class="go">Pick this one</span></button><p class="cnt"><span>Gives you a reason</span><span id="na"></span></p></div>
-<div class="half" style="grid-column:5/9"><button class="vote" data-v="B" aria-pressed="false"><div class="ad b"><img loading="lazy" decoding="async" src="img/o1.webp" alt="Navy buckled boot"><p>Your other boots are jealous</p></div><span class="go">Pick this one</span></button><p class="cnt"><span>Gives you a feeling</span><span id="nb"></span></p></div>
-<div class="p" style="grid-column:9/13;align-self:end"><p id="pickd" aria-live="polite"></p>
+<div class="half" style="grid-column:1/5"><button class="vote" data-v="A" aria-pressed="false"><div class="ad"><img loading="lazy" decoding="async" src="img/o1.webp" alt="Navy buckled boot"><p>Free delivery, this week only</p></div><span class="cnt"><span class="go">Pick this one</span><span id="na"></span></span></button></div>
+<div class="half" style="grid-column:5/9"><button class="vote" data-v="B" aria-pressed="false"><div class="ad b"><img loading="lazy" decoding="async" src="img/o1.webp" alt="Navy buckled boot"><p>Your other boots are jealous</p></div><span class="cnt"><span class="go">Pick this one</span><span id="nb"></span></span></button></div>
+<div class="p side2" style="grid-column:9/13"><h2>Same boots. Which ad would you stop for?</h2><p id="pickd" aria-live="polite"></p>
 <div id="res" hidden><svg id="chart" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50H300" stroke="#0003" vector-effect="non-scaling-stroke"/><path id="ln" fill="none" stroke="#ff4b12" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
 <p id="verdict"></p><p style="opacity:.55;font-size:14px">Line above the middle: B is ahead. These are simulated visitors, different every time.</p><button id="again">Run it again</button></div>
 <small>In progress. I’m building the check behind this in Python, so a lucky week doesn’t get mistaken for a good ad</small></div>
@@ -390,7 +389,7 @@ function step(k){for(let i=0;i<k&&ab.n<need;i++){ab.n++;ab.a+=Math.random()<ab.p
  const w=d>0?'B':'A';$('#verdict').textContent=n<need?(d===0?'Dead level.':`${w} is ahead. Don’t believe it yet.`):p<.05?`${w} wins, and it probably isn’t luck.`:'No clear winner. Keep your money.';
  if(n>=need)$('#again').hidden=false}
 let acc=0,lt=0;function abTick(t){if(!$('#res').hidden&&abOn&&ab.n<need&&t-lt>90){lt=t;step(calm?need:Math.max(12,Math.min(26,ab.n/14|0)))}}
-reset();$('#again').onclick=()=>{reset();step(1)};document.querySelectorAll('.vote').forEach(b=>b.onclick=()=>{document.querySelectorAll('.vote').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.querySelector('.go').textContent=x===b?'✓ Your pick':'Pick this instead'});$('#pickd').textContent=(b.dataset.v==='A'?'A, then. It’s clear and it gives people a reason to buy now.':'B, then. It’s about how boots feel, so it’s easier to remember.')+' But that’s one opinion. Python’s counting everyone else’s.';$('#res').hidden=false;reset();step(1)});new IntersectionObserver(e=>abOn=e[0].isIntersecting,{threshold:.15}).observe($('#ab'));
+reset();$('#again').onclick=()=>{reset();step(1)};document.querySelectorAll('.vote').forEach(b=>b.onclick=()=>{document.querySelectorAll('.vote').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.querySelector('.go').textContent=x===b?'Your pick':'Pick this one'});$('#pickd').textContent=(b.dataset.v==='A'?'A, then. It’s clear and it gives people a reason to buy now.':'B, then. It’s about how boots feel, so it’s easier to remember.')+' But that’s one opinion. Python’s counting everyone else’s.';$('#res').hidden=false;reset();step(1)});new IntersectionObserver(e=>abOn=e[0].isIntersecting,{threshold:.15}).observe($('#ab'));
 
 /* AI labels, then a person fixes one */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.classList.add('on');setTimeout(()=>e.target.classList.add('done'),1700)}}),{threshold:.6});document.querySelectorAll('.see').forEach(e=>io.observe(e));

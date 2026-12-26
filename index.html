@@ -14,6 +14,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Sorts+Mill+Goudy:ital@1&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/o1.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/h0.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/h39.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/h29.webp" fetchpriority="high">
 <style>
 :root{color-scheme:light;--g:clamp(16px,1.7vw,28px)}
 *{box-sizing:border-box;min-width:0}
@@ -153,30 +157,34 @@ button{font:inherit;color:inherit;background:none;border:0;border-bottom:1px sol
 .pole{position:absolute;bottom:0;width:3px;height:30%;background:#0b0b0b;opacity:0;transition:opacity .4s}.st.on .pole{opacity:1}
 h1 span{white-space:nowrap}
 /* one customer, five moments */
-#trip{height:420svh}#trip>div{position:sticky;top:0;height:100svh;min-height:600px;overflow:clip}
-#trip .top{position:absolute;left:var(--g);top:11vh;z-index:2;width:min(30em,88vw)}
-#road{position:absolute;inset:0;display:flex;width:max-content;will-change:transform}
-.stop{position:relative;width:min(74vw,900px);height:100%;flex:none}.stop .think2{position:absolute;left:0;top:35%;width:9.5em;font:italic clamp(28px,3.3vw,50px)/1.08 "Sorts Mill Goudy",Georgia,serif;letter-spacing:-.02em}
-.stop .job{position:absolute;left:0;bottom:9vh;width:min(21em,64vw);display:grid;gap:4px}.stop .job b{font-weight:500}
-.stop .ob{position:absolute;right:20%;bottom:25vh;width:min(27vw,330px)}
-#her{position:absolute;left:47%;bottom:25vh;width:min(19vw,250px);z-index:1}#her img{width:100%;display:block}#her .px{position:absolute;inset:0;image-rendering:pixelated;height:100%}
-#line{position:absolute;left:0;right:0;bottom:24.7vh;height:1.5px;background:#0b0b0b}
 #sort .gl{width:17em}
 .vote{appearance:none;border:0;padding:0;text-align:left;display:block;width:100%;cursor:pointer}.vote:hover{color:inherit}.vote .ad{transition:scale .3s}.vote:hover .ad{scale:.985}.vote[aria-pressed=true] .ad{outline:3px solid #0b0b0b;outline-offset:4px}
 @media(max-width:760px){
- .stop{width:92vw}.stop .think2{top:33%}.stop .ob{width:33vw;right:12%;bottom:31vh}#her{left:9%;width:31vw;bottom:31vh}#line{bottom:30.7vh}.stop .job{bottom:7vh;width:78vw}
  .pl.phone{border-width:3px;border-radius:11px}
 }
 
 .st .im .card img{inset:auto auto 7% 14%;width:72%;height:47%}.pl.phone{inset:-14% 24% 2%}
 .side .p img{height:84px;width:auto;justify-self:start;margin-bottom:6px;object-fit:contain}.side h2{font-size:inherit}.side b{font-weight:500}
-@media(min-width:761px){.stop{width:62.5vw}#her{left:53%}.stop .ob{right:auto;left:80%;width:min(19vw,330px)}}
 @media(max-width:760px){.side .p{margin-top:44px}}
-@media(prefers-reduced-motion:reduce){#trip{height:auto;padding:16vh 0}#trip>div{position:static;height:auto;min-height:0}#trip .top{position:static;margin-left:var(--g)}#her,#line{display:none}#road{position:static;display:grid;width:auto;gap:9vh;padding:9vh var(--g) 0}.stop{width:auto;height:auto;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px 24px;max-width:760px}.stop .think2,.stop .job,.stop .ob{position:static;width:auto}.stop .ob{width:100%;grid-area:1/2/3/3;align-self:end}}
-.stop .ft{position:absolute;left:0;top:77.5%;width:100%}.stop .job{position:static;width:min(21em,44%)}.stop .how{position:absolute;left:50%;top:0;width:min(25em,56%);display:block}.wf b,.how b{white-space:nowrap;font-weight:400;box-shadow:inset 0 0 0 1.5px;padding:0 .3em}.how .dl{display:block;margin-top:7px}.how .bars{margin-top:7px}.how .pr{display:block;opacity:.55}.say .hl{background:var(--o);box-shadow:none;white-space:nowrap}.how s{opacity:.45;text-decoration-color:var(--o);text-decoration-thickness:2px}
+.wf b,.how b{white-space:nowrap;font-weight:400;box-shadow:inset 0 0 0 1.5px;padding:0 .3em}.how .dl{display:block;margin-top:7px}.how .bars{margin-top:7px}.how .pr{display:block;opacity:.55}.say .hl{background:var(--o);box-shadow:none;white-space:nowrap}.how s{opacity:.45;text-decoration-color:var(--o);text-decoration-thickness:2px}
 .bars{display:grid;grid-template-columns:max-content 1fr max-content;gap:2px 12px;align-items:center;font-variant-numeric:tabular-nums}.bars i{height:9px;background:#0b0b0b}.bars i:nth-of-type(1){background:var(--o)}.stop:nth-child(3) .bars i{background:#0b0b0b}.stop:nth-child(3) .bars i:last-of-type{background:var(--o)}
-@media(max-width:760px){.stop .ft{top:61.5%;display:grid;gap:14px;width:94%}.stop .job{width:auto;gap:2px}.stop .how{position:static;width:auto}#line{bottom:39.7vh}#her,.stop .ob{bottom:40vh}.stop .think2{top:28%}#her{width:min(31vw,18vh)}#trip .top{top:9vh}}
-@media(prefers-reduced-motion:reduce){.stop .ft{position:static;display:grid;gap:14px}.stop .job,.stop .how{position:static;width:auto}}
+/* one customer, five moments. --f is the floor; pictures, line and text all hang off it */
+#trip{height:560svh;--f:max(25%,176px)}#trip>div{position:sticky;top:0;height:100svh;overflow:clip}
+#trip .top{position:absolute;left:var(--g);top:11%;z-index:2;width:min(30em,88vw)}
+#road{position:absolute;inset:0;display:flex;width:max-content;will-change:transform}
+.stop{position:relative;width:62.5vw;height:100%;flex:none;will-change:opacity}
+.stop .think2{position:absolute;left:0;top:35%;width:9.5em;font:italic clamp(28px,min(3.3vw,6svh),50px)/1.08 "Sorts Mill Goudy",Georgia,serif;letter-spacing:-.02em}
+.stop .ob{position:absolute;left:80%;bottom:var(--f);width:min(19vw,330px,36svh)}
+.stop .ft{position:absolute;left:0;top:calc(100% - var(--f));padding-top:20px;width:100%}
+.stop .job{width:min(21em,44%);display:grid;gap:4px}.stop .job b{font-weight:500}
+.stop .how{position:absolute;left:50%;top:20px;width:min(25em,56%)}
+#her{position:absolute;left:53%;bottom:var(--f);width:min(19vw,250px,29svh);z-index:1}#her img{width:100%;display:block;will-change:opacity}#her .px{position:absolute;inset:0;image-rendering:pixelated;height:100%}
+#line{position:absolute;left:0;right:0;top:calc(100% - var(--f));height:1.5px;background:#0b0b0b}
+@media(max-width:760px) and (min-height:561px){#trip{--f:40%}#trip .top{top:9%}.stop{width:92vw}.stop .think2{top:28%}.stop .ob{left:auto;right:12%;width:min(33vw,24svh)}#her{left:9%;width:min(31vw,18svh)}.stop .ft{width:94%;display:grid;gap:14px;padding-top:12px}.stop .job{width:auto;gap:2px}.stop .how{position:static;width:auto}}
+@media(max-height:560px){#trip{--f:44%}#trip .top{top:6%}#trip .top p{display:none}.stop .think2{top:23%;font-size:clamp(21px,6.4svh,32px)}.stop .ob{width:min(19vw,30svh)}#her{width:min(17vw,27svh)}.stop .ft,.stop .how{font-size:14px;line-height:1.35}.stop .ft{padding-top:12px}.stop .how{top:12px}.how .dl,.how .bars{margin-top:3px}}
+@media(prefers-reduced-motion:reduce){#trip{height:auto;padding:16vh 0}#trip>div{position:static;height:auto}#trip .top{position:static;margin-left:var(--g)}#her,#line{display:none}#road{position:static;display:grid;width:auto;gap:9vh;padding:9vh var(--g) 0}.stop{width:auto;height:auto;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px 24px;max-width:760px}.stop .think2,.stop .ob,.stop .ft,.stop .how{position:static;width:auto}.stop .ft{display:grid;gap:14px;padding:0}.stop .job{width:auto}.stop .ob{width:100%;grid-area:1/2/3/3;align-self:end}}
+nav.up:not(:focus-within){mix-blend-mode:normal}
+@media(max-height:560px){.scr#top{min-height:0;height:100svh}#flow{inset:38px var(--g) 98px}.st>p{font-size:13px;top:calc(100% + 4px)}.scr#top .t{flex-direction:row;justify-content:space-between;align-items:end;gap:24px}.scr#top h1{font-size:clamp(19px,2.5vw,30px);max-width:17em}.scr#top #sell{display:flex!important;align-items:center;gap:14px}#sell>p{display:none}#pick{margin:0}#pick button{width:44px;height:40px}}
 </style>
 </head>
 <body>
@@ -187,7 +195,7 @@ h1 span{white-space:nowrap}
 <div id="sell"><p>What are we selling?</p><div id="pick"></div><button id="stop">Pause</button></div></div></section>
 
 <section id="hi" class="g">
-<p class="say in">I'm Shivam. I'm studying for an MSc in <b class="hl">Digital Marketing</b>. I've also worked tills and shop floors, where you meet the target audience <img src="img/h39.webp" alt=""> in person. They'll tell you they're just looking <img src="img/h30.webp" alt="">. I want to know what makes them stop looking and buy the boots <img src="img/o1.webp" alt="">. <b>Python</b>, <b>SQL</b> and <b>AI</b> help me find out, and <b>n8n</b> does the boring bits.</p>
+<p class="say in">I'm Shivam. I'm studying for an MSc in <b class="hl">Digital Marketing</b>. I've also worked tills and shop floors, where you meet the target audience <img loading="lazy" decoding="async" src="img/h39.webp" alt=""> in person. They'll tell you they're just looking <img loading="lazy" decoding="async" src="img/h30.webp" alt="">. I want to know what makes them stop looking and buy the boots <img loading="lazy" decoding="async" src="img/o1.webp" alt="">. <b>Python</b>, <b>SQL</b> and <b>AI</b> help me find out, and <b>n8n</b> does the boring bits.</p>
 <p class="n" style="grid-column:3/6"><b>Looking for</b>An entry-level marketing job, in digital, campaigns or customer insight</p>
 <p class="n" style="grid-column:7/9"><b>Where</b>London. I live in Gravesend, so I can commute</p>
 <p class="n" style="grid-column:10/13"><b>Playing my customers</b>Roman portraits from the Met Museum, with things from its collection. Their shopping habits are made up</p>
@@ -206,11 +214,11 @@ h1 span{white-space:nowrap}
 
 
 
-<section id="trip"><div><div class="p top"><h2>I start with the person, not the channel</h2><p>One customer, one pair of boots, five moments. The numbers are made up.</p></div><div id="line"></div><div id="her" aria-hidden="true"><img src="img/h36.webp" alt=""><img class="px" src="img/p36.png" alt=""></div><div id="road"><div class="stop"><p class="think2">“Nice boots. Anyway.”</p><img class="ob" src="img/o1.webp" alt=""><div class="ft"><p class="job"><b>She sees them</b> <span>Be worth stopping for. One picture, one thought, no list of features.</span><span style="opacity:.55">Paid social</span></p><p class="how"><span>The idea’s mine: tease her for looking twice. Then I <b>prompt AI</b> for ways to say it.</span><span class="dl"><span class="pr">“She’s pretending not to care. Be cheeky. Never say style.”</span><s>Step into style</s><br>You’ve looked at these twice</span></p></div></div><div class="stop"><p class="think2">“But are they comfy?”</p><img class="ob" src="img/o1.webp" alt=""><div class="ft"><p class="job"><b>She looks them up</b> <span>Answer the thing she’s actually worried about, before she has to ask.</span><span style="opacity:.55">Product page, reviews, search</span></p><p class="how"><b>Python</b> <span>reads every review and counts the worries.</span><span class="bars"><span>comfy?</span><i style="width:100%"></i><span>214</span><span>true to size?</span><i style="width:45%"></i><span>96</span><span>colour</span><i style="width:19%"></i><span>41</span></span></p></div></div><div class="stop"><p class="think2">“How much for delivery?”</p><img class="ob" src="img/o15.webp" alt=""><div class="ft"><p class="job"><b>She nearly buys</b> <span>Don’t shout louder. Fix what put her off, then remind her once.</span><span style="opacity:.55">Checkout, one email</span></p><p class="how"><b>SQL</b> <span>finds where people gave up.</span><span class="bars"><span>basket</span><i style="width:100%"></i><span>120</span><span>delivery</span><i style="width:98%"></i><span>118</span><span>paid</span><i style="width:43%"></i><span>52</span></span></p></div></div><div class="stop"><p class="think2">“Where have these been all my life?”</p><img class="ob" src="img/o1.webp" alt=""><div class="ft"><p class="job"><b>She wears them</b> <span>Say thank you. Don’t try to sell her anything today.</span><span style="opacity:.55">A good follow-up</span></p><p class="how"><b>Python, SQL and AI</b> <span>get the day off.</span></p></div></div><div class="stop"><p class="think2">“I wonder if they do them in green.”</p><img class="ob" src="img/o2.webp" alt=""><div class="ft"><p class="job"><b>She comes back</b> <span>Now show her the green ones.</span><span style="opacity:.55">Email, to her and not to everyone</span></p><p class="how"><span><b>SQL</b> finds who bought the navy pair. I write the email, and <b>n8n</b> sends it the day green arrives.</span><span class="dl">“They come in green now.”</span></p></div></div></div></div></section>
+<section id="trip"><div><div class="p top"><h2>I start with the person, not the channel</h2><p>One customer, one pair of boots, five moments. The numbers are made up.</p></div><div id="line"></div><div id="her" aria-hidden="true"><img loading="lazy" decoding="async" src="img/h36.webp" alt=""><img loading="lazy" decoding="async" class="px" src="img/p36.png" alt=""></div><div id="road"><div class="stop"><p class="think2">“Nice boots. Anyway.”</p><img loading="lazy" decoding="async" class="ob" src="img/o1.webp" alt=""><div class="ft"><p class="job"><b>She sees them</b> <span>Be worth stopping for. One picture, one thought, no list of features.</span><span style="opacity:.55">Paid social</span></p><p class="how"><span>The idea’s mine: tease her for looking twice. Then I <b>prompt AI</b> for ways to say it.</span><span class="dl"><span class="pr">“She’s pretending not to care. Be cheeky. Never say style.”</span><s>Step into style</s><br>You’ve looked at these twice</span></p></div></div><div class="stop"><p class="think2">“But are they comfy?”</p><img loading="lazy" decoding="async" class="ob" src="img/o1.webp" alt=""><div class="ft"><p class="job"><b>She looks them up</b> <span>Answer the thing she’s actually worried about, before she has to ask.</span><span style="opacity:.55">Product page, reviews, search</span></p><p class="how"><b>Python</b> <span>reads every review and counts the worries.</span><span class="bars"><span>comfy?</span><i style="width:100%"></i><span>214</span><span>true to size?</span><i style="width:45%"></i><span>96</span><span>colour</span><i style="width:19%"></i><span>41</span></span></p></div></div><div class="stop"><p class="think2">“How much for delivery?”</p><img loading="lazy" decoding="async" class="ob" src="img/o15.webp" alt=""><div class="ft"><p class="job"><b>She nearly buys</b> <span>Don’t shout louder. Fix what put her off, then remind her once.</span><span style="opacity:.55">Checkout, one email</span></p><p class="how"><b>SQL</b> <span>finds where people gave up.</span><span class="bars"><span>basket</span><i style="width:100%"></i><span>120</span><span>delivery</span><i style="width:98%"></i><span>118</span><span>paid</span><i style="width:43%"></i><span>52</span></span></p></div></div><div class="stop"><p class="think2">“Where have these been all my life?”</p><img loading="lazy" decoding="async" class="ob" src="img/o1.webp" alt=""><div class="ft"><p class="job"><b>She wears them</b> <span>Say thank you. Don’t try to sell her anything today.</span><span style="opacity:.55">A good follow-up</span></p><p class="how"><b>Python, SQL and AI</b> <span>get the day off.</span></p></div></div><div class="stop"><p class="think2">“I wonder if they do them in green.”</p><img loading="lazy" decoding="async" class="ob" src="img/o2.webp" alt=""><div class="ft"><p class="job"><b>She comes back</b> <span>Now show her the green ones.</span><span style="opacity:.55">Email, to her and not to everyone</span></p><p class="how"><span><b>SQL</b> finds who bought the navy pair. I write the email, and <b>n8n</b> sends it the day green arrives.</span><span class="dl">“They come in green now.”</span></p></div></div></div></div></section>
 
 <section class="g ab" style="padding-block:22vh 24vh" id="ab">
-<div class="half" style="grid-column:1/5"><button class="vote" data-v="A" aria-pressed="false"><div class="ad"><img src="img/o1.webp" alt="Navy buckled boot"><p>Free delivery, this week only</p></div></button><p class="cnt"><span>Gives you a reason</span><span id="na"></span></p></div>
-<div class="half" style="grid-column:5/9"><button class="vote" data-v="B" aria-pressed="false"><div class="ad b"><img src="img/o1.webp" alt="Navy buckled boot"><p>Your other boots are jealous</p></div></button><p class="cnt"><span>Gives you a feeling</span><span id="nb"></span></p></div>
+<div class="half" style="grid-column:1/5"><button class="vote" data-v="A" aria-pressed="false"><div class="ad"><img loading="lazy" decoding="async" src="img/o1.webp" alt="Navy buckled boot"><p>Free delivery, this week only</p></div></button><p class="cnt"><span>Gives you a reason</span><span id="na"></span></p></div>
+<div class="half" style="grid-column:5/9"><button class="vote" data-v="B" aria-pressed="false"><div class="ad b"><img loading="lazy" decoding="async" src="img/o1.webp" alt="Navy buckled boot"><p>Your other boots are jealous</p></div></button><p class="cnt"><span>Gives you a feeling</span><span id="nb"></span></p></div>
 <div class="p" style="grid-column:9/13;align-self:end"><h2>Same boots. Which ad would you stop for?</h2><p id="pickd">Pick one.</p>
 <div id="res" hidden><svg id="chart" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50H300" stroke="#0003" vector-effect="non-scaling-stroke"/><path id="ln" fill="none" stroke="#ff4b12" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
 <p id="verdict"></p><p style="opacity:.55;font-size:14px">Line above the middle: B is ahead. These are simulated visitors, different every time.</p><button id="again">Run it again</button></div>
@@ -225,11 +233,11 @@ h1 span{white-space:nowrap}
 <section class="k" style="padding-block:20vh 22vh"><div class="g" style="">
 <p class="say in" style="grid-column:1/11">I’d rather spend Monday on the campaign than on the spreadsheet about the campaign.</p></div>
 <ul class="wf" id="wf" style="margin-top:15vh">
-<li><div class="o"><img src="img/o15.webp" alt=""></div><p>Monday morning. <b>n8n</b> collects last week's spend and sign-ups</p></li>
-<li><div class="o"><img src="img/o10.webp" alt=""></div><p>Fixed rules keep an eye out for odd numbers</p></li>
-<li><div class="o"><img src="img/h15.webp" alt=""></div><p><b>AI</b> writes the summary from my prompt, with nobody's personal details in it</p></li>
-<li><div class="o"><img src="img/h16.webp" alt=""></div><p>A person reads it. This week that's you</p></li>
-<li><div class="o"><img src="img/o7.webp" alt=""></div><p>Off it goes to the team</p></li>
+<li><div class="o"><img loading="lazy" decoding="async" src="img/o15.webp" alt=""></div><p>Monday morning. <b>n8n</b> collects last week's spend and sign-ups</p></li>
+<li><div class="o"><img loading="lazy" decoding="async" src="img/o10.webp" alt=""></div><p>Fixed rules keep an eye out for odd numbers</p></li>
+<li><div class="o"><img loading="lazy" decoding="async" src="img/h15.webp" alt=""></div><p><b>AI</b> writes the summary from my prompt, with nobody's personal details in it</p></li>
+<li><div class="o"><img loading="lazy" decoding="async" src="img/h16.webp" alt=""></div><p>A person reads it. This week that's you</p></li>
+<li><div class="o"><img loading="lazy" decoding="async" src="img/o7.webp" alt=""></div><p>Off it goes to the team</p></li>
 </ul>
 <div class="g" style="margin-top:13vh;row-gap:28px">
 <div class="p" style="grid-column:2/8;gap:20px"><p class="draft" id="draft" style="max-width:none"></p><div class="act" id="act"></div><p id="verd" aria-live="polite"></p></div>
@@ -237,8 +245,8 @@ h1 span{white-space:nowrap}
 </div></section>
 
 <section class="g side" style="padding-block:20vh 16vh"><h2 style="grid-column:1/4">On the side</h2>
-<div class="p" style="grid-column:4/8"><img src="img/o17.webp" alt=""><p><b>RAYA</b>, a university project, February to April 2026. Five of us ran a simulated agency for independent cafés and restaurants. I co-created it and led the campaign: a content plan, a Meta Ads launch, then narrowing down who saw it.</p></div>
-<div class="p" style="grid-column:9/13"><img src="img/o12.webp" alt=""><p><b>coverstoryedit</b>, a passion project. A small editorial site and Instagram page where I try out different kinds of posts. <a href="https://coverstoryedit.com">Have a look</a></p></div>
+<div class="p" style="grid-column:4/8"><img loading="lazy" decoding="async" src="img/o17.webp" alt=""><p><b>RAYA</b>, a university project, February to April 2026. Five of us ran a simulated agency for independent cafés and restaurants. I co-created it and led the campaign: a content plan, a Meta Ads launch, then narrowing down who saw it.</p></div>
+<div class="p" style="grid-column:9/13"><img loading="lazy" decoding="async" src="img/o12.webp" alt=""><p><b>coverstoryedit</b>, a passion project. A small editorial site and Instagram page where I try out different kinds of posts. <a href="https://coverstoryedit.com">Have a look</a></p></div>
 </section>
 
 <section id="cv" class="g" style="padding-block:8vh 26vh"><h2 class="say">CV</h2><ul>
@@ -256,7 +264,7 @@ h1 span{white-space:nowrap}
 <section id="end" class="k" style="padding-top:26vh;overflow:clip">
 <p class="it" style="text-align:center;padding:0 var(--g)">Come and say hello</p>
 <p style="text-align:center;padding:22px var(--g) 18vh;font-size:17px"><a href="mailto:shivamsh4904@gmail.com">shivamsh4904@gmail.com</a><br><br><a href="https://www.linkedin.com/in/shivamsharmaco/">LinkedIn</a> &nbsp;&nbsp;&nbsp; <a href="https://github.com/shivamsharmaco">GitHub</a></p>
-<div class="strip"><img src="img/h2.webp" alt=""><img src="img/o14.webp" alt=""><img src="img/h11.webp" alt=""><img src="img/o7.webp" alt=""><img src="img/h36.webp" alt=""><img src="img/o4.webp" alt=""><img src="img/h39.webp" alt=""><img src="img/o9.webp" alt=""></div>
+<div class="strip"><img loading="lazy" decoding="async" src="img/h2.webp" alt=""><img loading="lazy" decoding="async" src="img/o14.webp" alt=""><img loading="lazy" decoding="async" src="img/h11.webp" alt=""><img loading="lazy" decoding="async" src="img/o7.webp" alt=""><img loading="lazy" decoding="async" src="img/h36.webp" alt=""><img loading="lazy" decoding="async" src="img/o4.webp" alt=""><img loading="lazy" decoding="async" src="img/h39.webp" alt=""><img loading="lazy" decoding="async" src="img/o9.webp" alt=""></div>
 <p style="padding:26px var(--g) 14vh;opacity:.6;font-size:14px">Portraits and objects: The Metropolitan Museum of Art, public domain</p>
 <p class="big" aria-hidden="true">Shivam Sharma</p>
 </section>
@@ -267,7 +275,7 @@ let y0=0;const nv=document.querySelector('nav');addEventListener('scroll',()=>{c
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,$=s=>document.querySelector(s),cl=v=>Math.max(0,Math.min(1,v));
 /* id, width/height, name, orders, days since last order, spend */
 const P=[[16,509/760,'Epikouros',14,6,412,11,.56,'A cup'],[36,433/598,'Livia',22,3,890,15,.5,'A purse'],[0,586/760,'Guest',1,98,31,0,.44,'Boots, pink'],[11,453/760,'Constantine',9,71,655,8,.46,'A helmet'],[15,655/760,'Won’t say',1,211,9,13,.6,'A sun hat'],[30,622/760,'No name',11,83,340,6,.2,'Perfume'],[29,539/760,'Guest',1,140,24,3,.52,'Slippers'],[39,463/760,'No name',17,12,530,2,.52,'Boots, green']].map(([id,r,n,o,d,s,i,w,t])=>({id,r,n,o,d,s,i,w,t}));
-const head=(box,p,label,thing)=>{const e=document.createElement('div');e.className='h';e.innerHTML=`<img class="hd" src="img/h${p.id}.webp" alt=""><img class="hd px" src="img/p${p.id}.png" alt="">${thing?`<img class="it2" src="img/o${p.i}.webp" alt=""><img class="it2 px" src="img/q${p.i}.png" alt="">`:''}${label?'<p></p>':''}`;box.append(e);return e};
+const head=(box,p,label,thing)=>{const e=document.createElement('div');e.className='h';e.innerHTML=`<img loading="lazy" class="hd" src="img/h${p.id}.webp" alt=""><img class="hd px" src="img/p${p.id}.png" alt="">${thing?`<img loading="lazy" class="it2" src="img/o${p.i}.webp" alt=""><img class="it2 px" src="img/q${p.i}.png" alt="">`:''}${label?'<p></p>':''}`;box.append(e);return e};
 /* w = width, x = centre, y = bottom */
 const put=(e,p,h,x,y)=>{const w=h*p.r;const iw=p.w*h*(innerWidth<760?.8:1);e.style.setProperty('--w',iw+'px');const il=Math.max(w*.42,w*1.12-iw*.5)-(innerWidth<760?w*.12:0),ih=iw*({6:489/289,0:.83,8:.82}[p.i]||.5);e.style.setProperty('--l',il+'px');e.style.setProperty('--tx',w/2-il-iw/2+'px');e.style.setProperty('--ty',-(ih*.35+h*.09)+'px');e.style.width=w+'px';e.style.height=h+'px';e.style.transform=`translate(${x-w/2}px,${y-h}px)`};
 
@@ -282,7 +290,7 @@ const fl=$('#flow');let ci=0,T=[],wires=[];
 $('#pick').innerHTML=C.map((c,i)=>`<button aria-label="Sell ${c.n}" data-i="${i}"><img src="img/o${c.o}.webp" alt=""></button>`).join('');
 $('#pick').onclick=e=>{const b=e.target.closest('button');if(b){auto=false;campaign(+b.dataset.i)}};
 let auto=true,fseen=true;
-function build(){const W=fl.clientWidth,H=fl.clientHeight,m=W<700,S=m?Math.min(W*.31,H*.215):Math.min(W*.156,H*.5);
+function build(){const W=fl.clientWidth,H=fl.clientHeight,m=W<700&&innerHeight>560,S=m?Math.min(W*.31,H*.215):Math.min(W*.156,H*.5);
  const X=m?[[.2,.12],[.76,.12],[.76,.47],[.22,.47],[.5,.83]]:[[.078,.56],[.287,.46],[.5,.57],[.713,.46],[.922,.56]];
  fl.style.setProperty('--s',S+'px');fl.S=S;fl.X=X.map(([x,y])=>[x*W,y*H]);
  const e=[];for(let i=0;i<4;i++){const[a,b]=fl.X[i],[c,d]=fl.X[i+1],g=S*(m?.56:.57);
@@ -290,7 +298,7 @@ function build(){const W=fl.clientWidth,H=fl.clientHeight,m=W<700,S=m?Math.min(W
   else{const y0=b+S*.5+40,y1=d-S*.56;e.push(`M${a} ${y0}C${a} ${(y0+y1)/2} ${c} ${(y0+y1)/2} ${c} ${y1}`)}}
  wires=e;draw(ci,true)}
 const im=(src,px,x,y,w,h,c='')=>`<div class="im ${c}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><img src="img/${src}.webp" alt=""><img class="px" src="img/${px}.png" alt=""></div>`;
-const W2=()=>innerWidth<700;
+const W2=()=>innerWidth<700&&innerHeight>560;
 function draw(i,full){const c=C[i],S=fl.S,st=(k,h,l)=>`<div class="st" style="left:${fl.X[k][0]}px;top:${fl.X[k][1]}px;width:${S}px;height:${S}px">${h}<p>${l}</p></div>`;
  const ad=(f,k='')=>`<div class="card in y" style="font-size:${S*f}px;${k}"><b>${c.ad}</b><img src="img/o${c.o}.webp" alt=""></div>`;
  const place={phone:`<div class="pl phone">${ad(.078)}</div>`,mail:`<div class="pl mail" style="font-size:${Math.max(11,S*.066)}px"><i>${c.s||''}</i>${ad(.1)}</div>`,wall:`<div class="pole" style="left:18%"></div><div class="pole" style="right:18%"></div><div class="pl wall">${ad(.1)}</div>`}[c.k];
@@ -311,10 +319,16 @@ function campaign(i){T.forEach(clearTimeout);T=[];ci=i;if(calm){draw(i,true);ret
 new IntersectionObserver(e=>fseen=e[0].isIntersecting).observe($('#top'));
 
 /* the journey: scrolling walks one customer past five moments; she sharpens as she gets interested */
-const tr=$('#trip'),road=$('#road'),her=$('#her').children,K=[.25,.6,.35,1,1];
-function walk(){if(calm)return;const b=tr.getBoundingClientRect(),H=innerHeight;if(b.bottom<0||b.top>H)return;const t=cl(-b.top/(b.height-H)),n=t*4,i=Math.min(3,n|0),f=n-i,w=road.firstChild.offsetWidth,m=innerWidth<700,hold=cl((f-.28)/.44);
- road.style.transform=`translateX(${innerWidth*(m?.05:.215)-(i+hold)*w}px)`;const k=K[i]+(K[i+1]-K[i])*hold;her[0].style.opacity=cl(k*1.6-.4);her[1].style.opacity=cl(1.15-k*1.3)*.75;
- [...road.children].forEach((e,j)=>e.style.opacity=cl(1.15-Math.abs(j-i-hold)*1.5))}
+const tr=$('#trip'),road=$('#road'),her=$('#her').children,st5=[...road.children],K=[.25,.6,.35,1,1];
+let M=null,at5=null,wt=0;
+function walk(t){if(calm)return;const b=tr.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight){at5=null;return}
+ M=M||{h:tr.firstElementChild.offsetHeight,w:st5[0].offsetWidth,x:innerWidth*(matchMedia('(max-width:760px) and (min-height:561px)').matches?.05:.215)};
+ const n=cl(-b.top/(b.height-M.h))*4,i=Math.min(3,n|0),f=cl((n-i-.2)/.6),to=i+f*f*(3-2*f),dt=Math.min(60,t-wt);wt=t;
+ if(at5===to)return;at5=at5===null||Math.abs(to-at5)<.0005?to:at5+(to-at5)*(1-Math.exp(-dt/110));
+ const a=at5,q=Math.min(3,a|0),k=K[q]+(K[q+1]-K[q])*(a-q);
+ road.style.transform=`translate3d(${M.x-a*M.w}px,0,0)`;her[0].style.opacity=cl(k*1.6-.4);her[1].style.opacity=cl(1.15-k*1.3)*.75;
+ st5.forEach((e,j)=>e.style.opacity=cl(1.15-Math.abs(j-a)*1.5))}
+addEventListener('resize',()=>{M=at5=null});
 
 /* the weekly report: the visitor is the person who approves it */
 const wf=$('#wf');new IntersectionObserver(e=>wf.classList.toggle('go',e[0].isIntersecting)).observe(wf);
@@ -347,8 +361,11 @@ reset();$('#again').onclick=()=>{reset();step(1)};document.querySelectorAll('.vo
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.classList.add('on');setTimeout(()=>e.target.classList.add('done'),1700)}}),{threshold:.6});document.querySelectorAll('.see').forEach(e=>io.observe(e));
 
 function all(){build();sorted=null}
-all();if(!calm)campaign(0);let ow=innerWidth,oh=innerHeight;addEventListener('resize',()=>{if(innerWidth!==ow||Math.abs(innerHeight-oh)>120){ow=innerWidth;oh=innerHeight;all()}});
-(function f(t){const b=$('#groups').getBoundingClientRect();sort(calm||-b.top>innerHeight*.45);walk();abTick(t||0);requestAnimationFrame(f)})();
+all();if(!calm)campaign(0);
+const rest=()=>{document.querySelectorAll('img[loading=lazy]').forEach(e=>e.loading='eager');C.forEach(c=>[`o${c.o}`,...c.a.map(h=>'h'+h)].forEach(f=>new Image().src=`img/${f}.webp`));tr.querySelectorAll('img').forEach(e=>e.decode().catch(()=>{}))};
+if(document.readyState==='complete')rest();else addEventListener('load',rest);
+let ow=innerWidth,oh=innerHeight;addEventListener('resize',()=>{if(innerWidth!==ow||Math.abs(innerHeight-oh)>120){ow=innerWidth;oh=innerHeight;all()}});
+(function f(t){const b=$('#groups').getBoundingClientRect();sort(calm||-b.top>innerHeight*.45);walk(t||0);abTick(t||0);requestAnimationFrame(f)})();
 }
 </script>
 </body>

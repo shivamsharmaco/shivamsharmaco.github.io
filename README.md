@@ -2,11 +2,14 @@
 
 Shivam Sharma's portfolio, hosted on GitHub Pages. There is no build step.
 
-All homepage content is in `index.html`. It currently has bare reading styles
-only; the visual design hasn't been done yet.
+- `index.html`: the whole homepage (content, styles and script)
+- `img/`: cut-outs. `h` are heads and `o` are objects; `p` and `q` are their pixelated versions
+
+Portraits and objects are from The Metropolitan Museum of Art (public domain, CC0).
 
 ## Still to add
 
-- Projects: status, results and links for each one as it is finished
+- Shivam's own ad lines for the opening (`ad:` in the product list in the script)
+- Projects: results and links for each one as it is finished
 - MSc consultancy project, once delivered
 - CV download, once there is a PDF

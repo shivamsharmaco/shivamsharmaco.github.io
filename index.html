@@ -1,220 +1,355 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shivam Sharma | Marketing Analytics &amp; Customer Insights</title>
-  <meta name="description" content="MSc Digital Marketing student working across marketing analytics, customer insights and automation with SQL, Python, GA4, Looker Studio and n8n.">
-  <meta property="og:title" content="Shivam Sharma | Marketing Analytics &amp; Customer Insights">
-  <meta property="og:description" content="Turning customer, campaign and web data into clear commercial decisions.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://shivamsharma.co/">
-  <link rel="canonical" href="https://shivamsharma.co/">
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <!-- Bare reading styles only. The visual design comes later. -->
-  <style>
-    body { max-width: 44rem; margin: 0 auto; padding: 1.5rem; font: 1rem/1.6 system-ui, sans-serif; }
-    nav a { display: inline-block; margin-right: 1rem; padding: .25rem 0; }
-    section { margin-top: 3rem; }
-    article { margin-top: 2rem; }
-  </style>
+<meta charset="UTF-8">
+<title>Shivam Sharma | Digital Marketing</title>
+<meta name="description" content="Shivam Sharma is an MSc Digital Marketing student looking for an entry-level marketing job in London. Working out what people want, with some help from Python, SQL and AI.">
+<meta property="og:title" content="Shivam Sharma | Digital Marketing">
+<meta property="og:description" content="Nobody needs more boots. I like working out why they buy them anyway.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shivamsharma.co/">
+<link rel="canonical" href="https://shivamsharma.co/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Sorts+Mill+Goudy:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--g:clamp(16px,1.7vw,28px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#0b0b0b;font:400 15px/1.45 "Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0;padding:0;font-weight:400}ul{list-style:none}a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{opacity:.55}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+nav{position:fixed;z-index:9;inset:0 0 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 20px;padding:12px var(--g);color:#fff;mix-blend-mode:difference;transition:translate .35s}nav.up:not(:focus-within){translate:0 -110%}
+nav a{text-decoration:none;padding:6px 0;justify-self:start}nav a:nth-child(1){grid-column:1/7}nav a:nth-child(2){grid-column:7/9}nav a:nth-child(3){grid-column:9/12}nav a:last-child{grid-column:12;justify-self:end}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 20px;padding-inline:var(--g)}
+.k{background:#0a0a0a;color:#f4f4f2}
+
+
+.scr{position:relative;height:100svh;height:100svh;min-height:600px}
+.scr .t{position:absolute;inset:auto var(--g) var(--g);display:flex;justify-content:space-between;align-items:end;gap:24px}
+h1{font-size:clamp(26px,2.5vw,38px);line-height:1.1;letter-spacing:-.025em;max-width:15em;text-wrap:balance}
+
+
+.say{font-size:clamp(28px,3.15vw,48px);line-height:1.16;letter-spacing:-.032em}
+.say.in{text-indent:2.6em}
+#hi{padding-block:24vh 26vh;row-gap:14vh}
+#hi .say{grid-column:3/12}
+.n{display:grid;gap:3px;align-content:start}.n b{font-weight:400;opacity:.5}
+
+.p{display:grid;gap:12px;align-content:start}
+.p h2,.p h3{font-size:clamp(20px,1.75vw,27px);line-height:1.16;letter-spacing:-.022em;text-wrap:balance}
+.p small{font-size:14px;opacity:.55}
+.p p{max-width:27em}
+.it{font:italic clamp(31px,3.7vw,56px)/1.12 "Sorts Mill Goudy",Georgia,serif;letter-spacing:-.022em}
+#cv ul{grid-column:5/13}#cv h2{grid-column:1/5}
+#cv li{display:grid;grid-template-columns:3fr 4fr 2fr;gap:2px 20px;padding:13px 0;border-top:1px solid #0b0b0b26}#cv li span:last-child{text-align:right}#cv li span+span{opacity:.6}
+.strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(14px,3.2vw,52px);padding-inline:var(--g)}
+.big{font-size:15.1vw;line-height:.8;letter-spacing:-.065em;white-space:nowrap;margin:0 0 0 -.05em;padding:0 var(--g) .16em}
+@media(max-width:760px){
+ nav a:nth-child(n){grid-column:auto}nav{display:flex;gap:18px}nav a:first-child{margin-right:auto}
+ .g>*{grid-column:1/-1!important;margin-top:0!important}.g>*+*{margin-top:22px!important}
+ .scr .t{flex-direction:column;align-items:start}.scr .t p{text-align:left}
+ #hi{padding-block:20vh;row-gap:34px}#hi>*{margin-top:0!important}#hi .n{grid-column:span 6!important}#hi .n:last-child{grid-column:1/-1!important}
+ #cv li{grid-template-columns:1fr}#cv li span:last-child{text-align:left}#cv ul{margin-top:34px!important}
+ .strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+:root{--o:#ff4b12}
+.k{--o:#ff6a3a}
+/* a head: sharp photo on top of a very coarse version of itself */
+.h{position:absolute;left:0;top:0;transition:transform 1.1s cubic-bezier(.6,0,.15,1)}
+.h img{position:absolute;left:0;bottom:0;width:100%;height:auto;transition:opacity .45s,transform .9s cubic-bezier(.6,0,.15,1)}
+.h .px{image-rendering:pixelated;opacity:0}
+.h .it2{left:var(--l);bottom:-5%;width:var(--w)}
+.h.off img{opacity:0}.h.off .px{opacity:.2}
+.h.item .hd{opacity:0}.h.item .hd.px{opacity:.16}.h.item .it2{transform:translate(var(--tx),var(--ty)) scale(1.7)}
+.h p{position:absolute;top:100%;left:50%;translate:-50% 9px;white-space:nowrap;font-size:14px;line-height:1.25;text-align:center;transition:opacity .4s}
+.h.off p{opacity:0}
+#crowd{position:absolute;inset:74px var(--g) 208px}
+#ask{display:grid;gap:7px;max-width:39em}
+code{font:400 15px/1.45 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+#ask code{min-height:1.5em}#ask code::after{content:"";display:inline-block;width:.55em;height:1.05em;background:var(--o);vertical-align:-.17em;margin-left:2px}
+button{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid;padding:3px 0;cursor:pointer;justify-self:start}button:hover{color:var(--o)}
+.scr .t{gap:40px}.scr .t>div:last-child{text-align:right;flex:none}
+.say img{display:inline-block;width:auto;height:1.18em;vertical-align:-.24em;margin:-.1em .06em}
+.say b{font-weight:400;box-shadow:inset 0 0 0 1.5px;padding:0 .14em}
+#groups{height:240svh}#groups>div{position:sticky;top:0;height:100svh;min-height:600px;overflow:clip}
+#sort{position:absolute;inset:0 var(--g)}#sort .gl{position:absolute;translate:-50% 0;text-align:center;width:15em;max-width:31%;opacity:0;transition:opacity .5s;line-height:1.3}#sort.on .gl{opacity:1}#sort .gl.w{color:var(--o)}
+#groups .p{position:absolute;left:var(--g);top:12vh;width:min(26em,86vw)}
+.ad{position:relative;aspect-ratio:4/5;overflow:hidden;background:#ececea}.ad.b{background:var(--o)}
+.ad img{position:absolute;width:88%;height:auto;left:6%;bottom:9%}.ad.b img{rotate:-9deg}
+.ad p{position:absolute;inset:16px 16px auto;font-size:clamp(23px,2.5vw,37px);line-height:1.05;letter-spacing:-.03em}
+.cnt{display:flex;justify-content:space-between;gap:12px;padding-top:10px;font-variant-numeric:tabular-nums}
+#chart{width:100%;height:150px;display:block;overflow:visible}#verdict{font-size:clamp(22px,2vw,30px);line-height:1.15;letter-spacing:-.025em;min-height:2.4em}
+.see{position:relative;align-self:start}.see>img{width:100%;height:auto}
+.box{position:absolute;inset:-3% -5%;border:1.5px solid #f4f4f2;clip-path:inset(0 100% 100% 0);transition:clip-path .7s cubic-bezier(.6,0,.2,1)}
+.see .l{position:absolute;left:-5%;bottom:calc(103% + 8px);opacity:0;transition:opacity .3s .6s;white-space:nowrap}
+.on .box{clip-path:inset(-2px)}.on .l{opacity:1}
+.see s{text-decoration-color:var(--o);text-decoration-thickness:2px}.see .fix{position:absolute;left:-5%;top:calc(103% + 8px);color:var(--o);opacity:0;transition:opacity .3s 1.9s}.on .fix{opacity:1}
+.see s{text-decoration-line:none}.done s{text-decoration-line:line-through}
+#near{position:relative;height:88svh;min-height:520px;overflow:clip}#near .ring{position:absolute;left:50%;top:50%;border:1.5px solid var(--o);border-radius:50%;translate:-50% -50%;aspect-ratio:1}
+#near .c{position:absolute;left:50%;top:50%;translate:-50% -50%;text-align:center}#near .c img{height:min(22vh,27vw);width:auto;margin-bottom:8px}
+#near .r{position:absolute;left:var(--g);bottom:var(--g);font-variant-numeric:tabular-nums}
+.cover{position:relative;aspect-ratio:4/5;background:#cfd8dd;overflow:hidden}.cover p{position:absolute;inset:14px 0 auto;text-align:center;font-size:clamp(29px,5.05vw,79px);letter-spacing:-.065em;line-height:1;font-weight:500}.cover img{position:absolute;width:74%;height:auto;left:13%;bottom:-14%}
+.cover .hat{width:80%;left:10%;bottom:48.5%;rotate:-7deg}.cover small{position:absolute;left:14px;bottom:12px;font-size:14px;line-height:1.3}
+.link code{overflow-wrap:anywhere}.link code b{font-weight:400;color:var(--o)}
+.strip{align-items:end}.strip img{width:100%;height:auto;object-fit:contain}
+@media(max-width:760px){
+ #crowd{inset:62px var(--g) 262px}.h p{font-size:13px}
+ .scr .t{gap:14px}.scr .t>div:last-child{display:none}
+ code,#ask code{font-size:14px}#ask{min-height:176px;align-content:start}
+ .half{grid-column:span 6!important}.g>.half+.half{margin-top:0!important}.g.ab{gap:0 12px;grid-template-columns:repeat(12,minmax(0,1fr))}
+ .ad p{inset:10px 10px auto;font-size:20px}.cnt span{display:block}.cnt{display:block}
+ .see{margin-inline:18%}.g>.see+.see{margin-top:110px!important}
+ #groups .p{top:9vh}#sort .gl{font-size:13px;width:auto}#sort .gl span{display:none}
+ .cover p{font-size:12.6vw}.strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* opening: a campaign running through an automation */
+#flow{position:absolute;inset:70px var(--g) 218px}
+#flow svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#flow path{fill:none;stroke:#0b0b0b;stroke-width:1.5}
+#flow .dot{position:absolute;left:0;top:0;width:13px;height:13px;border-radius:50%;background:var(--o);offset-rotate:0deg;opacity:0}
+.st{position:absolute;translate:-50% -50%}
+.st>p{position:absolute;top:calc(100% + 10px);left:50%;translate:-50% 0;width:max-content;max-width:118%;text-align:center;font-size:14px;line-height:1.28;opacity:0;transition:opacity .4s}.st.on>p{opacity:1}
+.st .im{position:absolute;opacity:0;transition:opacity .4s,scale .6s cubic-bezier(.2,1.3,.4,1);scale:.8}.st.on .im{opacity:1;scale:1}
+.st .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:opacity .4s}.st .im .px{image-rendering:pixelated;opacity:0}
+.st .im.no img{opacity:0}.st .im.no .px{opacity:.24}
+.card{position:absolute;aspect-ratio:4/5;background:#e6e6e3;opacity:0;translate:0 14px;transition:opacity .35s,translate .45s;overflow:hidden}
+.card.in{opacity:1;translate:0 0}.card b{position:absolute;inset:7% 7% auto;font-weight:400;letter-spacing:-.02em;line-height:1.06}.card img{position:absolute;left:14%;bottom:7%;width:72%;height:47%;object-fit:contain;object-position:50% 100%}
+.card::after{content:"";position:absolute;left:0;bottom:0;width:161%;height:3px;background:var(--o);rotate:-51deg;scale:0 1;transform-origin:0 50%;transition:scale .35s}.card.x::after{scale:1 1}.card.x{color:#0b0b0b80}.card.x img{opacity:.35}
+.card.y{background:var(--o)}@media(max-width:760px){.card:not(.y) img{display:none}}
+#pick{display:flex;gap:6px;align-items:end;margin-top:6px}#pick button{border:0;border-bottom:2px solid transparent;width:58px;height:54px;padding:4px}#pick button[aria-pressed=true]{border-color:var(--o)}#pick img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+#sell{display:grid;justify-items:end;gap:4px}
+/* a conversation with the data */
+#say{font-size:clamp(22px,2.2vw,33px);line-height:1.12;letter-spacing:-.028em;min-height:1.12em}#say::after{content:"";display:inline-block;width:.1em;height:.95em;background:var(--o);vertical-align:-.13em;margin-left:3px}#say.me{color:var(--o)}
+#asks{overflow:clip}#ask h2{font-size:15px}#ask #plain,#ask code{min-height:1.5em}#pick+button{justify-self:end}#ask code{opacity:.62}#ask code::after{display:none}
+/* the weekly report, drawn as the automation it is */
+.wf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding-inline:var(--g);list-style:none}
+.wf li{position:relative;text-align:center;padding:0 10px}.wf .o{height:clamp(110px,12vw,176px);display:grid;place-items:center;position:relative}.wf img{max-height:clamp(104px,11.4vw,168px);max-width:62%;height:auto;width:auto;position:relative;z-index:1}.wf p{margin:14px auto 0;max-width:15em;line-height:1.35}
+.wf li:not(:last-child) .o::after{content:"";position:absolute;top:50%;left:84%;width:32%;height:1.5px;background:#f4f4f266}
+.wf li:not(:last-child) .o::before{content:"";position:absolute;top:50%;left:84%;width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--o);opacity:0}
+.wf.go li:not(:last-child) .o::before{animation:hop 5s infinite}.wf li:nth-child(2) .o::before{animation-delay:1s!important}.wf li:nth-child(3) .o::before{animation-delay:2s!important}.wf li:nth-child(4) .o::before{animation-delay:3s!important;animation-play-state:paused}.wf.sent li:nth-child(4) .o::before{animation-play-state:running}
+@keyframes hop{0%{left:84%;opacity:1}18%{left:116%;opacity:1}19%,100%{left:116%;opacity:0}}
+.wf li:last-child{opacity:.35;transition:opacity .5s}.wf.sent li:last-child{opacity:1}
+.draft{font-size:clamp(23px,2.5vw,37px);line-height:1.16;letter-spacing:-.03em}.facts{display:grid;grid-template-columns:auto auto;gap:3px 26px;justify-content:start;font-variant-numeric:tabular-nums}
+.act{display:flex;gap:26px;font-size:17px}.act button{border-bottom:1.5px solid var(--o)}#verd{min-height:4.4em;color:var(--o)}
+@media(max-width:760px){
+ #flow{inset:58px 6px 286px}.st>p{font-size:13px;top:calc(100% + 5px);max-width:128%}
+ .scr#top .t{gap:10px}.scr#top .t>div:last-child{display:grid!important;justify-items:start}#pick+button{justify-self:start}#pick button{width:50px;height:44px}
+ .scr#asks .t>div:last-child{display:block}
+ .wf{grid-template-columns:1fr;gap:26px}.wf li{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:center;text-align:left;padding:0}.wf .o{height:84px}.wf img{max-width:92px;max-height:84px}.wf p{margin:0}
+ .wf li:not(:last-child) .o::after{left:50%;top:calc(100% + 3px);width:1.5px;height:20px}.wf li:not(:last-child) .o::before{display:none}
+}
+
+.think{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-family:"Sorts Mill Goudy",Georgia,serif;font-style:italic;letter-spacing:-.015em;line-height:1.08;opacity:0;translate:0 10px;transition:opacity .5s,translate .5s}.st.on .think{opacity:1;translate:0 0}
+.pl{position:absolute;opacity:0;scale:.92;transition:opacity .4s,scale .6s cubic-bezier(.2,1.3,.4,1);overflow:hidden;background:#fff}.st.on .pl{opacity:1;scale:1}
+.pl .card{opacity:1;translate:0 0;transition:none}.pl .card::after{display:none}
+.pl.phone{inset:-6% 24%;border:4px solid #0b0b0b;border-radius:16px}.pl.phone .card,.pl.wall .card{position:absolute;inset:0;aspect-ratio:auto}.pl.phone .card img{height:44%;bottom:14%}
+.pl.mail{inset:10% 0;border:1.5px solid #0b0b0b}.pl.mail i{position:absolute;inset:0 0 auto;font-style:normal;padding:4% 5%;border-bottom:1.5px solid;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pl.mail .card{position:absolute;inset:23% 0 0;aspect-ratio:auto}
+.pl.wall{inset:8% -5% 30%}.pl.wall .card img{left:42%;width:54%;height:66%;bottom:6%}.pl.wall .card b{right:40%}
+.pole{position:absolute;bottom:0;width:3px;height:30%;background:#0b0b0b;opacity:0;transition:opacity .4s}.st.on .pole{opacity:1}
+h1 span{white-space:nowrap}
+/* one customer, five moments */
+#trip{height:420svh}#trip>div{position:sticky;top:0;height:100svh;min-height:600px;overflow:clip}
+#trip .top{position:absolute;left:var(--g);top:11vh;z-index:2;width:min(30em,88vw)}
+#road{position:absolute;inset:0;display:flex;width:max-content;will-change:transform}
+.stop{position:relative;width:min(74vw,900px);height:100%;flex:none}.stop .think2{position:absolute;left:0;top:35%;width:9.5em;font:italic clamp(28px,3.3vw,50px)/1.08 "Sorts Mill Goudy",Georgia,serif;letter-spacing:-.02em}
+.stop .job{position:absolute;left:0;bottom:9vh;width:min(21em,64vw);display:grid;gap:4px}.stop .job b{font-weight:500}
+.stop .ob{position:absolute;right:20%;bottom:25vh;width:min(27vw,330px)}
+#her{position:absolute;left:47%;bottom:25vh;width:min(19vw,250px);z-index:1}#her img{width:100%;display:block}#her .px{position:absolute;inset:0;image-rendering:pixelated;height:100%}
+#line{position:absolute;left:0;right:0;bottom:24.7vh;height:1.5px;background:#0b0b0b}
+#sort .gl{width:17em}
+.vote{appearance:none;border:0;padding:0;text-align:left;display:block;width:100%;cursor:pointer}.vote:hover{color:inherit}.vote .ad{transition:scale .3s}.vote:hover .ad{scale:.985}.vote[aria-pressed=true] .ad{outline:3px solid #0b0b0b;outline-offset:4px}
+@media(max-width:760px){
+ .stop{width:92vw}.stop .think2{top:33%}.stop .ob{width:33vw;right:12%;bottom:31vh}#her{left:9%;width:31vw;bottom:31vh}#line{bottom:30.7vh}.stop .job{bottom:7vh;width:78vw}
+ .pl.phone{border-width:3px;border-radius:11px}
+}
+
+.st .im .card img{inset:auto auto 7% 14%;width:72%;height:47%}.pl.phone{inset:-14% 24% 2%}
+.side .p img{height:84px;width:auto;justify-self:start;margin-bottom:6px;object-fit:contain}.side h2{font-size:inherit}.side b{font-weight:500}
+@media(min-width:761px){.stop{width:62.5vw}#her{left:53%}.stop .ob{right:auto;left:80%;width:min(19vw,330px)}}
+@media(max-width:760px){.side .p{margin-top:44px}}
+@media(prefers-reduced-motion:reduce){#trip{height:auto;padding:16vh 0}#trip>div{position:static;height:auto;min-height:0}#trip .top{position:static;margin-left:var(--g)}#her,#line{display:none}#road{position:static;display:grid;width:auto;gap:9vh;padding:9vh var(--g) 0}.stop{width:auto;height:auto;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px 24px;max-width:760px}.stop .think2,.stop .job,.stop .ob{position:static;width:auto}.stop .ob{width:100%;grid-area:1/2/3/3;align-self:end}}
+.stop .ft{position:absolute;left:0;top:77.5%;width:100%}.stop .job{position:static;width:min(21em,44%)}.stop .how{position:absolute;left:50%;top:0;width:min(25em,56%);display:block}.wf b,.how b{white-space:nowrap;font-weight:400;box-shadow:inset 0 0 0 1.5px;padding:0 .3em}.how .dl{display:block;margin-top:7px}.how .bars{margin-top:7px}.how .pr{display:block;opacity:.55}.say .hl{background:var(--o);box-shadow:none;white-space:nowrap}.how s{opacity:.45;text-decoration-color:var(--o);text-decoration-thickness:2px}
+.bars{display:grid;grid-template-columns:max-content 1fr max-content;gap:2px 12px;align-items:center;font-variant-numeric:tabular-nums}.bars i{height:9px;background:#0b0b0b}.bars i:nth-of-type(1){background:var(--o)}.stop:nth-child(3) .bars i{background:#0b0b0b}.stop:nth-child(3) .bars i:last-of-type{background:var(--o)}
+@media(max-width:760px){.stop .ft{top:61.5%;display:grid;gap:14px;width:94%}.stop .job{width:auto;gap:2px}.stop .how{position:static;width:auto}#line{bottom:39.7vh}#her,.stop .ob{bottom:40vh}.stop .think2{top:28%}#her{width:min(31vw,18vh)}#trip .top{top:9vh}}
+@media(prefers-reduced-motion:reduce){.stop .ft{position:static;display:grid;gap:14px}.stop .job,.stop .how{position:static;width:auto}}
+</style>
 </head>
 <body>
-
-<header>
-  <nav aria-label="Main">
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#experience">Experience</a>
-    <a href="#education">Education</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
-
+<nav aria-label="Main"><a href="#top">Shivam Sharma</a><a href="#trip">Work</a><a href="#cv">CV</a><a href="#end">Contact</a></nav>
 <main>
+<section id="top" class="scr"><div id="flow" aria-hidden="true"></div>
+<div class="t"><h1>Nobody needs <span id="need">more boots</span>. I like working out why they buy them anyway.</h1>
+<div id="sell"><p>What are we selling?</p><div id="pick"></div><button id="stop">Pause</button></div></div></section>
 
-  <section id="intro">
-    <h1>Shivam Sharma</h1>
-    <p>MSc Digital Marketing student | Marketing Analytics, Customer Insights &amp; Automation</p>
-    <p>Turning customer, campaign and web data into clear commercial decisions using SQL (BigQuery), Python, GA4, Looker Studio and n8n.</p>
-    <p>Gravesend, Kent, UK (commutable to London)</p>
-    <p><a href="#projects">View projects</a> or <a href="#contact">get in touch</a></p>
-  </section>
+<section id="hi" class="g">
+<p class="say in">I'm Shivam. I'm studying for an MSc in <b class="hl">Digital Marketing</b>. I've also worked tills and shop floors, where you meet the target audience <img src="img/h39.webp" alt=""> in person. They'll tell you they're just looking <img src="img/h30.webp" alt="">. I want to know what makes them stop looking and buy the boots <img src="img/o1.webp" alt="">. <b>Python</b>, <b>SQL</b> and <b>AI</b> help me find out, and <b>n8n</b> does the boring bits.</p>
+<p class="n" style="grid-column:3/6"><b>Looking for</b>An entry-level marketing job, in digital, campaigns or customer insight</p>
+<p class="n" style="grid-column:7/9"><b>Where</b>London. I live in Gravesend, so I can commute</p>
+<p class="n" style="grid-column:10/13"><b>Playing my customers</b>Roman portraits from the Met Museum, with things from its collection. Their shopping habits are made up</p>
+</section>
 
-  <section id="about">
-    <h2>About me</h2>
-    <p>I'm studying for an MSc in Digital Marketing at the University of West London, where I focus on connecting commercial marketing strategy with practical data analytics and workflow automation.</p>
-    <p>My background combines campaign management in a simulated university agency, a management consulting internship, and technical work across SQL (BigQuery), Python (pandas), Google Analytics 4, Excel, Looker Studio and n8n.</p>
-    <p>I'm looking for entry-level roles in marketing analytics, customer insights, digital analytics and business analysis across the UK.</p>
-  </section>
 
-  <section id="projects">
-    <h2>Analytics &amp; automation projects</h2>
-    <p>These projects are in progress. I'll add code, dashboards and results as each one is finished.</p>
 
-    <!-- When a project is finished: change its status, put the plan into the past tense,
-         add the results, and replace the "coming soon" line with real links. -->
 
-    <article id="project-segmentation">
-      <h3>E-commerce customer segmentation &amp; retention back-test</h3>
-      <p>Status: In progress</p>
-      <p><strong>Question:</strong> Which customer segments should an online retailer prioritise for retention campaigns?</p>
-      <p><strong>Tools:</strong> SQL (BigQuery), Python (pandas), Looker Studio</p>
-      <p><strong>Dataset:</strong> UCI Online Retail II</p>
-      <p><strong>The plan:</strong></p>
-      <ul>
-        <li>Clean the raw transactions in BigQuery and document missing customer IDs, cancellations, returns, non-product codes and wholesale outliers.</li>
-        <li>Build RFM (recency, frequency, monetary) segments and monthly retention cohorts.</li>
-        <li>Back-test segments built on an earlier period against the period that follows, to check they really behave differently without data leakage.</li>
-        <li>Present the outputs in a Looker Studio dashboard connected to BigQuery.</li>
-      </ul>
-      <p>GitHub repository and dashboard: coming soon</p>
-    </article>
 
-    <article id="project-ab-test">
-      <h3>Landing-page A/B experiment evaluation &amp; QA</h3>
-      <p>Status: In progress</p>
-      <p><strong>Question:</strong> Did the new landing-page variant deliver a statistically and commercially meaningful conversion lift?</p>
-      <p><strong>Tools:</strong> Python (pandas, statistics), experimentation design</p>
-      <p><strong>The plan:</strong></p>
-      <ul>
-        <li>Define the primary metric, unit of randomisation, minimum detectable effect and required sample size before evaluating.</li>
-        <li>Audit the raw experiment logs for duplicate users, group mismatches and sample ratio mismatch.</li>
-        <li>Report conversion lift, confidence intervals and commercial sensitivity, with an automated integrity flag for human review.</li>
-      </ul>
-      <p>GitHub repository: coming soon</p>
-    </article>
 
-    <article id="project-kpi-workflow">
-      <h3>Weekly KPI reporting workflow</h3>
-      <p>Status: In progress</p>
-      <p><strong>Question:</strong> How can a marketing team automate weekly KPI anomaly checks and executive summaries without exposing raw personal data?</p>
-      <p><strong>Tools:</strong> n8n, Google Sheets, REST APIs, LLM summary node</p>
-      <p><strong>The plan:</strong></p>
-      <ul>
-        <li>Build a scheduled n8n workflow that pulls aggregate campaign data from Google Sheets.</li>
-        <li>Run rule-based KPI threshold and anomaly checks before generating a plain-English summary.</li>
-        <li>Require human approval, and keep raw personal data and confidential keys out of third-party prompts.</li>
-      </ul>
-      <p>Workflow documentation: coming soon</p>
-    </article>
-  </section>
 
-  <section id="marketing">
-    <h2>Marketing projects</h2>
 
-    <article>
-      <h3>RAYA, university digital marketing agency</h3>
-      <p>Co-Creator &amp; Campaign Lead, University of West London | Feb 2026 – Apr 2026</p>
-      <ul>
-        <li>Co-led a five-student simulated digital marketing agency targeting independent cafés and restaurants.</li>
-        <li>Planned social media content strategies and launched a Meta Ads campaign, monitoring engagement and performance to refine audience targeting.</li>
-      </ul>
-    </article>
 
-    <article>
-      <h3>Coverstoryedit</h3>
-      <p>Creator, personal editorial and analytics project | Ongoing</p>
-      <ul>
-        <li>Built and manage an editorial website and Instagram page to test content formats and audience engagement.</li>
-        <li>Use structured UTM tracking and analytics reporting to measure reader behaviour and content reach.</li>
-      </ul>
-      <p><a href="https://coverstoryedit.com">coverstoryedit.com</a></p>
-    </article>
-  </section>
 
-  <section id="skills">
-    <h2>Skills</h2>
 
-    <h3>Data &amp; analytics</h3>
-    <ul>
-      <li><strong>SQL (Google BigQuery):</strong> joins, aggregations, CTEs, subqueries, cohort queries and data quality checks</li>
-      <li><strong>Python (pandas):</strong> data cleaning, merging relational tables, exploratory analysis and A/B test evaluation</li>
-      <li><strong>Google Analytics 4:</strong> event tracking, traffic attribution, funnels and engagement reporting</li>
-      <li><strong>Microsoft Excel:</strong> PivotTables, XLOOKUP, SUMIFS/COUNTIFS and commercial summary reporting</li>
-      <li><strong>Looker Studio:</strong> executive dashboards connected to BigQuery</li>
-    </ul>
 
-    <h3>Marketing &amp; commercial strategy</h3>
-    <ul>
-      <li>Meta Ads Manager and paid social campaign reporting</li>
-      <li>Customer segmentation (RFM) and retention analysis</li>
-      <li>Experimentation and A/B test evaluation</li>
-      <li>Project management and stakeholder documentation</li>
-      <li>Digital strategy and customer journey mapping</li>
-    </ul>
 
-    <h3>Automation &amp; web tools</h3>
-    <ul>
-      <li><strong>n8n:</strong> reporting workflows, webhooks and human-in-the-loop AI summaries</li>
-      <li><strong>REST APIs &amp; JSON:</strong> connecting marketing and analytics tools</li>
-      <li><strong>GitHub:</strong> version control and project documentation</li>
-      <li><strong>AI-assisted prototyping:</strong> responsive web pages and lightweight tools</li>
-    </ul>
-  </section>
 
-  <section id="experience">
-    <h2>Work experience</h2>
+<section id="trip"><div><div class="p top"><h2>I start with the person, not the channel</h2><p>One customer, one pair of boots, five moments. The numbers are made up.</p></div><div id="line"></div><div id="her" aria-hidden="true"><img src="img/h36.webp" alt=""><img class="px" src="img/p36.png" alt=""></div><div id="road"><div class="stop"><p class="think2">“Nice boots. Anyway.”</p><img class="ob" src="img/o1.webp" alt=""><div class="ft"><p class="job"><b>She sees them</b> <span>Be worth stopping for. One picture, one thought, no list of features.</span><span style="opacity:.55">Paid social</span></p><p class="how"><span>The idea’s mine: tease her for looking twice. Then I <b>prompt AI</b> for ways to say it.</span><span class="dl"><span class="pr">“She’s pretending not to care. Be cheeky. Never say style.”</span><s>Step into style</s><br>You’ve looked at these twice</span></p></div></div><div class="stop"><p class="think2">“But are they comfy?”</p><img class="ob" src="img/o1.webp" alt=""><div class="ft"><p class="job"><b>She looks them up</b> <span>Answer the thing she’s actually worried about, before she has to ask.</span><span style="opacity:.55">Product page, reviews, search</span></p><p class="how"><b>Python</b> <span>reads every review and counts the worries.</span><span class="bars"><span>comfy?</span><i style="width:100%"></i><span>214</span><span>true to size?</span><i style="width:45%"></i><span>96</span><span>colour</span><i style="width:19%"></i><span>41</span></span></p></div></div><div class="stop"><p class="think2">“How much for delivery?”</p><img class="ob" src="img/o15.webp" alt=""><div class="ft"><p class="job"><b>She nearly buys</b> <span>Don’t shout louder. Fix what put her off, then remind her once.</span><span style="opacity:.55">Checkout, one email</span></p><p class="how"><b>SQL</b> <span>finds where people gave up.</span><span class="bars"><span>basket</span><i style="width:100%"></i><span>120</span><span>delivery</span><i style="width:98%"></i><span>118</span><span>paid</span><i style="width:43%"></i><span>52</span></span></p></div></div><div class="stop"><p class="think2">“Where have these been all my life?”</p><img class="ob" src="img/o1.webp" alt=""><div class="ft"><p class="job"><b>She wears them</b> <span>Say thank you. Don’t try to sell her anything today.</span><span style="opacity:.55">A good follow-up</span></p><p class="how"><b>Python, SQL and AI</b> <span>get the day off.</span></p></div></div><div class="stop"><p class="think2">“I wonder if they do them in green.”</p><img class="ob" src="img/o2.webp" alt=""><div class="ft"><p class="job"><b>She comes back</b> <span>Now show her the green ones.</span><span style="opacity:.55">Email, to her and not to everyone</span></p><p class="how"><span><b>SQL</b> finds who bought the navy pair. I write the email, and <b>n8n</b> sends it the day green arrives.</span><span class="dl">“They come in green now.”</span></p></div></div></div></div></section>
 
-    <article>
-      <h3>Management Consultant Intern</h3>
-      <p>Confidential organisation | June 2026</p>
-      <ul>
-        <li>Supported the lead consultant in drafting a business expansion roadmap and stakeholder-facing documentation.</li>
-        <li>Structured commercial recommendations and organised project deliverables to tight client deadlines.</li>
-      </ul>
-    </article>
+<section class="g ab" style="padding-block:22vh 24vh" id="ab">
+<div class="half" style="grid-column:1/5"><button class="vote" data-v="A" aria-pressed="false"><div class="ad"><img src="img/o1.webp" alt="Navy buckled boot"><p>Free delivery, this week only</p></div></button><p class="cnt"><span>Gives you a reason</span><span id="na"></span></p></div>
+<div class="half" style="grid-column:5/9"><button class="vote" data-v="B" aria-pressed="false"><div class="ad b"><img src="img/o1.webp" alt="Navy buckled boot"><p>Your other boots are jealous</p></div></button><p class="cnt"><span>Gives you a feeling</span><span id="nb"></span></p></div>
+<div class="p" style="grid-column:9/13;align-self:end"><h2>Same boots. Which ad would you stop for?</h2><p id="pickd">Pick one.</p>
+<div id="res" hidden><svg id="chart" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50H300" stroke="#0003" vector-effect="non-scaling-stroke"/><path id="ln" fill="none" stroke="#ff4b12" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+<p id="verdict"></p><p style="opacity:.55;font-size:14px">Line above the middle: B is ahead. These are simulated visitors, different every time.</p><button id="again">Run it again</button></div>
+<small>In progress. I’m building the check behind this in Python, so a lucky week doesn’t get mistaken for a good ad</small></div>
+</section>
 
-    <article>
-      <h3>Retail Assistant (part-time), Primark UK</h3>
-      <p>June 2026 – Present</p>
-      <p>High-volume customer service and store operations across peak shifts, alongside my MSc.</p>
-    </article>
+<section><div id="groups"><div>
+<div id="sort" aria-hidden="true"></div>
+<div class="p"><h2>Don’t send everyone the same email</h2><p>A regular, someone drifting off and someone who bought once need three different messages. I’m sorting a real online shop’s customers into groups like these, then checking whether they hold up. SQL and Python do the sorting. Knowing what to say to each group is the marketing.</p><small>In progress. A million rows of orders, SQL and Python</small></div>
+</div></div></section>
 
-    <article>
-      <h3>Team Member (part-time), Burger King UK</h3>
-      <p>Feb 2026 – Sept 2026</p>
-      <p>Speed, accuracy and teamwork during peak trading hours.</p>
-    </article>
-  </section>
+<section class="k" style="padding-block:20vh 22vh"><div class="g" style="">
+<p class="say in" style="grid-column:1/11">I’d rather spend Monday on the campaign than on the spreadsheet about the campaign.</p></div>
+<ul class="wf" id="wf" style="margin-top:15vh">
+<li><div class="o"><img src="img/o15.webp" alt=""></div><p>Monday morning. <b>n8n</b> collects last week's spend and sign-ups</p></li>
+<li><div class="o"><img src="img/o10.webp" alt=""></div><p>Fixed rules keep an eye out for odd numbers</p></li>
+<li><div class="o"><img src="img/h15.webp" alt=""></div><p><b>AI</b> writes the summary from my prompt, with nobody's personal details in it</p></li>
+<li><div class="o"><img src="img/h16.webp" alt=""></div><p>A person reads it. This week that's you</p></li>
+<li><div class="o"><img src="img/o7.webp" alt=""></div><p>Off it goes to the team</p></li>
+</ul>
+<div class="g" style="margin-top:13vh;row-gap:28px">
+<div class="p" style="grid-column:2/8;gap:20px"><p class="draft" id="draft" style="max-width:none"></p><div class="act" id="act"></div><p id="verd" aria-live="polite"></p></div>
+<div class="p" style="grid-column:9/13"><p class="facts"><span>Sign-ups last week</span><span>35</span><span>In a normal week</span><span>59</span><span>Sign-up page</span><span>Down Tue to Thu</span></p><small>In progress. n8n, Google Sheets, REST APIs, AI. The numbers and labels here are made up</small></div>
+</div></section>
 
-  <section id="education">
-    <h2>Education</h2>
+<section class="g side" style="padding-block:20vh 16vh"><h2 style="grid-column:1/4">On the side</h2>
+<div class="p" style="grid-column:4/8"><img src="img/o17.webp" alt=""><p><b>RAYA</b>, a university project, February to April 2026. Five of us ran a simulated agency for independent cafés and restaurants. I co-created it and led the campaign: a content plan, a Meta Ads launch, then narrowing down who saw it.</p></div>
+<div class="p" style="grid-column:9/13"><img src="img/o12.webp" alt=""><p><b>coverstoryedit</b>, a passion project. A small editorial site and Instagram page where I try out different kinds of posts. <a href="https://coverstoryedit.com">Have a look</a></p></div>
+</section>
 
-    <article>
-      <h3>MSc Digital Marketing, University of West London</h3>
-      <p>Feb 2026 – Present (expected 2027)</p>
-      <p>Digital marketing analytics, customer strategy, campaign measurement and applied commercial consultancy.</p>
-    </article>
+<section id="cv" class="g" style="padding-block:8vh 26vh"><h2 class="say">CV</h2><ul>
+<li><span>Marketing</span><span>Customer journey mapping, segmentation, paid social, A/B testing, campaign reporting</span><span></span></li>
+<li><span>MSc Digital Marketing</span><span>University of West London</span><span>2026 – 2027 (expected)</span></li>
+<li><span>Retail Assistant</span><span>Primark, part-time</span><span>June 2026 – now</span></li>
+<li><span>Management Consultant Intern</span><span>Confidential company. Helped draft a business expansion plan.</span><span>June 2026</span></li>
+<li><span>Team Member</span><span>Burger King, part-time</span><span>Feb – Sept 2026</span></li>
+<li><span>BBA</span><span>India</span><span>2022 – 2025</span></li>
+<li><span>Certificates</span><span>Google Analytics 4, Google Project Management</span><span>May 2026</span></li>
+<li><span>Tools</span><span>Meta Ads Manager, Google Analytics 4, Looker Studio, Excel, SQL, Python, n8n, AI prompting</span><span></span></li>
+</ul></section>
 
-    <article>
-      <h3>Bachelor of Business Administration (BBA), India</h3>
-      <p>2022 – 2025</p>
-    </article>
 
-    <h3>Certifications &amp; virtual experience</h3>
-    <ul>
-      <li>Google Analytics 4 (GA4) Certification, Google Skillshop (May 2026)</li>
-      <li>Google Project Management Certificate, Google (May 2026)</li>
-      <li>Heathrow Marketing Virtual Experience, Springpod (May 2026)</li>
-    </ul>
-  </section>
-
-  <section id="contact">
-    <h2>Get in touch</h2>
-    <ul>
-      <li>Email: <a href="mailto:shivamsh4904@gmail.com">shivamsh4904@gmail.com</a></li>
-      <li>LinkedIn: <a href="https://www.linkedin.com/in/shivamsharmaco/">linkedin.com/in/shivamsharmaco</a></li>
-      <li>GitHub: <a href="https://github.com/shivamsharmaco">github.com/shivamsharmaco</a></li>
-    </ul>
-  </section>
-
+<section id="end" class="k" style="padding-top:26vh;overflow:clip">
+<p class="it" style="text-align:center;padding:0 var(--g)">Come and say hello</p>
+<p style="text-align:center;padding:22px var(--g) 18vh;font-size:17px"><a href="mailto:shivamsh4904@gmail.com">shivamsh4904@gmail.com</a><br><br><a href="https://www.linkedin.com/in/shivamsharmaco/">LinkedIn</a> &nbsp;&nbsp;&nbsp; <a href="https://github.com/shivamsharmaco">GitHub</a></p>
+<div class="strip"><img src="img/h2.webp" alt=""><img src="img/o14.webp" alt=""><img src="img/h11.webp" alt=""><img src="img/o7.webp" alt=""><img src="img/h36.webp" alt=""><img src="img/o4.webp" alt=""><img src="img/h39.webp" alt=""><img src="img/o9.webp" alt=""></div>
+<p style="padding:26px var(--g) 14vh;opacity:.6;font-size:14px">Portraits and objects: The Metropolitan Museum of Art, public domain</p>
+<p class="big" aria-hidden="true">Shivam Sharma</p>
+</section>
 </main>
+<script>
+{
+let y0=0;const nv=document.querySelector('nav');addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-y0)>6){nv.classList.toggle('up',y>y0&&y>80);y0=y}},{passive:true});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,$=s=>document.querySelector(s),cl=v=>Math.max(0,Math.min(1,v));
+/* id, width/height, name, orders, days since last order, spend */
+const P=[[16,509/760,'Epikouros',14,6,412,11,.56,'A cup'],[36,433/598,'Livia',22,3,890,15,.5,'A purse'],[0,586/760,'Guest',1,98,31,0,.44,'Boots, pink'],[11,453/760,'Constantine',9,71,655,8,.46,'A helmet'],[15,655/760,'Won’t say',1,211,9,13,.6,'A sun hat'],[30,622/760,'No name',11,83,340,6,.2,'Perfume'],[29,539/760,'Guest',1,140,24,3,.52,'Slippers'],[39,463/760,'No name',17,12,530,2,.52,'Boots, green']].map(([id,r,n,o,d,s,i,w,t])=>({id,r,n,o,d,s,i,w,t}));
+const head=(box,p,label,thing)=>{const e=document.createElement('div');e.className='h';e.innerHTML=`<img class="hd" src="img/h${p.id}.webp" alt=""><img class="hd px" src="img/p${p.id}.png" alt="">${thing?`<img class="it2" src="img/o${p.i}.webp" alt=""><img class="it2 px" src="img/q${p.i}.png" alt="">`:''}${label?'<p></p>':''}`;box.append(e);return e};
+/* w = width, x = centre, y = bottom */
+const put=(e,p,h,x,y)=>{const w=h*p.r;const iw=p.w*h*(innerWidth<760?.8:1);e.style.setProperty('--w',iw+'px');const il=Math.max(w*.42,w*1.12-iw*.5)-(innerWidth<760?w*.12:0),ih=iw*({6:489/289,0:.83,8:.82}[p.i]||.5);e.style.setProperty('--l',il+'px');e.style.setProperty('--tx',w/2-il-iw/2+'px');e.style.setProperty('--ty',-(ih*.35+h*.09)+'px');e.style.width=w+'px';e.style.height=h+'px';e.style.transform=`translate(${x-w/2}px,${y-h}px)`};
 
-<footer>
-  <p>&copy; 2026 Shivam Sharma</p>
-</footer>
+let stopped=calm;$('#stop').textContent=calm?'Play':'Pause';$('#stop').onclick=e=>{stopped=!stopped;e.target.textContent=stopped?'Play':'Pause';if(!stopped)campaign(ci)};
 
+/* opening: pick a product and the whole campaign runs: brief, people, ads, a decision, a result */
+const C=[{o:1,n:'boots',d:'more boots',w:'Someone with six pairs already',a:[0,39,29],q:'“I’ve got nothing that goes with this”',ad:'Goes with that thing you never wear',dr:['Elevate your journey','Boots. For feet.'],k:'phone',p:'Instagram, on payday'},
+{o:6,n:'perfume',d:'another perfume',w:'Someone who forgot the date',a:[11,30,16],q:'“It’s tomorrow and I’ve got nothing”',ad:'Looks like you planned it',dr:['Smell the future','It is a bottle.'],k:'mail',p:'Email, 23 December',s:'There’s still time'},
+{o:12,n:'a very big hat',d:'a hat this big',w:'Someone going on a family holiday',a:[15,36,39],q:'“I’d just like an hour to myself”',ad:'Do not disturb, but a hat',dr:['Unlock your shade','Hat.'],k:'wall',p:'Poster, airport departures'},
+{o:17,n:'a coffee pot',d:'a nicer coffee pot',w:'Someone who isn’t a morning person',a:[16,29,30],q:'“Please don’t talk to me yet”',ad:'Buys you ten quiet minutes',dr:['Redefine your morning','Holds liquid.'],k:'phone',p:'Instagram story, 6.45am'}];
+const fl=$('#flow');let ci=0,T=[],wires=[];
+$('#pick').innerHTML=C.map((c,i)=>`<button aria-label="Sell ${c.n}" data-i="${i}"><img src="img/o${c.o}.webp" alt=""></button>`).join('');
+$('#pick').onclick=e=>{const b=e.target.closest('button');if(b){auto=false;campaign(+b.dataset.i)}};
+let auto=true,fseen=true;
+function build(){const W=fl.clientWidth,H=fl.clientHeight,m=W<700,S=m?Math.min(W*.31,H*.215):Math.min(W*.156,H*.5);
+ const X=m?[[.2,.12],[.76,.12],[.76,.47],[.22,.47],[.5,.83]]:[[.078,.56],[.287,.46],[.5,.57],[.713,.46],[.922,.56]];
+ fl.style.setProperty('--s',S+'px');fl.S=S;fl.X=X.map(([x,y])=>[x*W,y*H]);
+ const e=[];for(let i=0;i<4;i++){const[a,b]=fl.X[i],[c,d]=fl.X[i+1],g=S*(m?.56:.57);
+  if(!m||Math.abs(d-b)<5){const q=Math.sign(c-a),x0=a+q*g,x1=c-q*g,k=(x1-x0)*.5;e.push(`M${x0} ${b}C${x0+k} ${b} ${x1-k} ${d} ${x1} ${d}`)}
+  else{const y0=b+S*.5+40,y1=d-S*.56;e.push(`M${a} ${y0}C${a} ${(y0+y1)/2} ${c} ${(y0+y1)/2} ${c} ${y1}`)}}
+ wires=e;draw(ci,true)}
+const im=(src,px,x,y,w,h,c='')=>`<div class="im ${c}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><img src="img/${src}.webp" alt=""><img class="px" src="img/${px}.png" alt=""></div>`;
+const W2=()=>innerWidth<700;
+function draw(i,full){const c=C[i],S=fl.S,st=(k,h,l)=>`<div class="st" style="left:${fl.X[k][0]}px;top:${fl.X[k][1]}px;width:${S}px;height:${S}px">${h}<p>${l}</p></div>`;
+ const ad=(f,k='')=>`<div class="card in y" style="font-size:${S*f}px;${k}"><b>${c.ad}</b><img src="img/o${c.o}.webp" alt=""></div>`;
+ const place={phone:`<div class="pl phone">${ad(.078)}</div>`,mail:`<div class="pl mail" style="font-size:${Math.max(11,S*.066)}px"><i>${c.s||''}</i>${ad(.1)}</div>`,wall:`<div class="pole" style="left:18%"></div><div class="pole" style="right:18%"></div><div class="pl wall">${ad(.1)}</div>`}[c.k];
+ fl.innerHTML=`<svg>${wires.map(d=>`<path d="${d}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`).join('')}</svg>`
+ +st(0,`<div class="im" style="inset:4% 0 0"><img src="img/o${c.o}.webp" alt=""></div>`,'What we’re selling')
+ +st(1,c.a.map((h,j)=>im('h'+h,'p'+h,[-4,34,62][j],[36,-4,42][j],[46,46,42][j],[60,60,56][j],'no')).join(''),c.w)
+ +st(2,`<div class="think" style="font-size:${S*(W2()?.15:.135)}px">${c.q}</div>`,'What they’re really thinking')
+ +st(3,`<div class="im" style="inset:0">${c.dr.map(t=>`<div class="card dr" style="left:10%;top:0;width:80%;font-size:${S*.112}px"><b>${t}</b><img src="img/o${c.o}.webp" alt=""></div>`).join('')}${ad(.112,'left:10%;top:0;width:80%').replace('card in y','card y fin')}</div>`,'<span class="who">My idea</span>')
+ +st(4,place,c.p)+'<i class="dot"></i>';$('#need').textContent=c.d;
+ document.querySelectorAll('#pick button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));if(full)finish(i)}
+const parts=()=>[fl.querySelectorAll('.st'),fl.querySelectorAll('path')];
+function finish(){const[s,w]=parts();s.forEach(e=>e.classList.add('on'));w.forEach(e=>e.style.strokeDashoffset=0);fl.querySelector('.fin').classList.add('in');s[1].querySelectorAll('.im').forEach(e=>e.classList.remove('no'))}
+function campaign(i){T.forEach(clearTimeout);T=[];ci=i;if(calm){draw(i,true);return}draw(i);const[s,w]=parts(),dot=fl.querySelector('.dot'),at=(t,f)=>T.push(setTimeout(f,t));
+ const run=k=>{w[k].animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:600,fill:'forwards',easing:'ease-in-out'});dot.style.offsetPath=`path("${wires[k]}")`;dot.animate([{offsetDistance:'0%',opacity:1},{offsetDistance:'100%',opacity:1,offset:.96},{offsetDistance:'100%',opacity:0}],{duration:640,easing:'ease-in-out'})};
+ at(60,()=>s[0].classList.add('on'));at(800,()=>run(0));at(1350,()=>s[1].classList.add('on'));s[1].querySelectorAll('.im').forEach((e,k)=>at(1600+k*200,()=>e.classList.remove('no')));
+ at(2700,()=>run(1));at(3250,()=>s[2].classList.add('on'));at(4900,()=>run(2));const dr=fl.querySelectorAll('.dr');at(5450,()=>{s[3].classList.add('on');dr[0].classList.add('in');who('AI’s first idea')});const who=t=>fl.querySelector('.who').textContent=t;at(6250,()=>dr[0].classList.add('x'));at(6750,()=>{dr[1].classList.add('in');who('AI’s second idea')});at(7450,()=>dr[1].classList.add('x'));at(7950,()=>{fl.querySelector('.fin').classList.add('in');who('My idea')});at(8900,()=>run(3));at(9450,()=>s[4].classList.add('on'));
+ const next=()=>{if(auto&&!stopped&&fseen)campaign((i+1)%C.length);else if(auto)at(1500,next)};at(14500,next)}
+new IntersectionObserver(e=>fseen=e[0].isIntersecting).observe($('#top'));
+
+/* the journey: scrolling walks one customer past five moments; she sharpens as she gets interested */
+const tr=$('#trip'),road=$('#road'),her=$('#her').children,K=[.25,.6,.35,1,1];
+function walk(){if(calm)return;const b=tr.getBoundingClientRect(),H=innerHeight;if(b.bottom<0||b.top>H)return;const t=cl(-b.top/(b.height-H)),n=t*4,i=Math.min(3,n|0),f=n-i,w=road.firstChild.offsetWidth,m=innerWidth<700,hold=cl((f-.28)/.44);
+ road.style.transform=`translateX(${innerWidth*(m?.05:.215)-(i+hold)*w}px)`;const k=K[i]+(K[i+1]-K[i])*hold;her[0].style.opacity=cl(k*1.6-.4);her[1].style.opacity=cl(1.15-k*1.3)*.75;
+ [...road.children].forEach((e,j)=>e.style.opacity=cl(1.15-Math.abs(j-i-hold)*1.5))}
+
+/* the weekly report: the visitor is the person who approves it */
+const wf=$('#wf');new IntersectionObserver(e=>wf.classList.toggle('go',e[0].isIntersecting)).observe(wf);
+function report(k){const t=['“Sign-ups fell 41% last week. Customers have gone off the boots.”','“Sign-ups fell 41% last week because the sign-up page was down for three days. It’s fixed now. The boots are fine.”'],B=(l,n)=>`<button data-k="${n}">${l}</button>`;wf.classList.toggle('sent',k===1||k===3);
+ $('#draft').textContent=t[k>1?1:0];$('#act').innerHTML=[B('Send it',1)+B('Send it back',2),B('Try that again',0),B('Send it',3),B('Start again',0)][k];
+ $('#verd').textContent=['','And now everyone’s been told to stop selling boots. The page was broken for three days.','Better. You read the numbers, so the AI had to as well.','Sent. That took a person ten seconds, which is the bit I’m keeping.'][k]}
+report(0);$('#act').onclick=e=>{const k=e.target.dataset.k;if(k){report(+k);$('#act button')?.focus({preventScroll:true})}};
+
+/* scroll sorts the same people into three groups */
+const so=$('#sort'),H2=P.map(p=>head(so,p,false,true)),G=[[[0,1,7],'Regulars','“You get first look at these”'],[[3,5],'Going quiet','“It’s been a while. Boots?”'],[[2,4,6],'Bought once','“How are the slippers?”']];
+G.forEach(g=>{const e=document.createElement('p');e.className='gl'+(g[1]==='Going quiet'?' w':'');e.innerHTML=`${g[1]}<span><br>${g[2]}</span>`;so.append(e);g.e=e});
+let sorted=null;
+function sort(on){if(on===sorted)return;sorted=on;so.classList.toggle('on',on);const W=so.clientWidth,H=so.clientHeight,m=W<700;
+ if(!on){const pos=m?[[.14,.66],[.42,.6],[.72,.65],[.9,.78],[.2,.82],[.5,.78],[.75,.93],[.36,.96]]:[[.47,.4],[.62,.27],[.8,.36],[.94,.55],[.52,.72],[.7,.62],[.85,.86],[.33,.9]];P.forEach((p,i)=>put(H2[i],p,m?H*.13:H*.2,W*pos[i][0],H*pos[i][1]));return}
+ G.forEach((g,k)=>{const cx=W*(m?[.17,.5,.83][k]:[.2,.52,.84][k]),h=m?Math.min(H*.115,W*.29):H*.185;g[0].forEach((i,j)=>{const t=g[0].length===3?[[-.52,0],[.52,0],[0,-.92]][j]:[[-.5,0],[.5,0]][j];m?put(H2[i],P[i],h,cx,H*.84-j*h*1.06):put(H2[i],P[i],h,cx+t[0]*h*.9,H*.84+t[1]*h*1.1)});g.e.style.left=cx+'px';g.e.style.top=H*.84+16+'px'})}
+
+/* the A/B test: a real two-proportion check on simulated visitors */
+const need=3000;let ab,abOn=false;
+const phi=z=>{const t=1/(1+.2316419*z),d=.3989423*Math.exp(-z*z/2);return d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))))};
+function reset(){const l=.085+Math.random()*.02;ab={n:0,a:0,b:0,pa:.085,pb:l,pts:[]};$('#again').hidden=true}
+function step(k){for(let i=0;i<k&&ab.n<need;i++){ab.n++;ab.a+=Math.random()<ab.pa;ab.b+=Math.random()<ab.pb}
+ const{n,a,b}=ab,d=(b-a)/n,pp=(a+b)/(2*n),z=Math.abs(d)/Math.sqrt(2*pp*(1-pp)/n||1),p=2*phi(z);ab.pts.push([n/need*300,50-Math.max(-48,Math.min(48,d*900))]);
+ $('#ln').setAttribute('d','M'+ab.pts.map(q=>q.map(v=>v.toFixed(1))).join('L'));const f=v=>v.toLocaleString('en-GB');$('#na').textContent=`${f(a)} of ${f(n)} bought`;$('#nb').textContent=`${f(b)} of ${f(n)} bought`;
+ const w=d>0?'B':'A';$('#verdict').textContent=n<need?(d===0?'Dead level.':`${w} is ahead. Don’t believe it yet.`):p<.05?`${w} wins, and it probably isn’t luck.`:'No clear winner. Keep your money.';
+ if(n>=need)$('#again').hidden=false}
+let acc=0,lt=0;function abTick(t){if(!$('#res').hidden&&abOn&&ab.n<need&&t-lt>90){lt=t;step(calm?need:Math.max(12,Math.min(26,ab.n/14|0)))}}
+reset();$('#again').onclick=()=>{reset();step(1)};document.querySelectorAll('.vote').forEach(b=>b.onclick=()=>{document.querySelectorAll('.vote').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#pickd').textContent=(b.dataset.v==='A'?'A, then. It’s clear and it gives people a reason to buy now.':'B, then. It’s about how boots feel, so it’s easier to remember.')+' But that’s one opinion. Python’s counting everyone else’s.';$('#res').hidden=false;reset();step(1)});new IntersectionObserver(e=>abOn=e[0].isIntersecting,{threshold:.15}).observe($('#verdict'));
+
+/* AI labels, then a person fixes one */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.classList.add('on');setTimeout(()=>e.target.classList.add('done'),1700)}}),{threshold:.6});document.querySelectorAll('.see').forEach(e=>io.observe(e));
+
+function all(){build();sorted=null}
+all();if(!calm)campaign(0);let ow=innerWidth,oh=innerHeight;addEventListener('resize',()=>{if(innerWidth!==ow||Math.abs(innerHeight-oh)>120){ow=innerWidth;oh=innerHeight;all()}});
+(function f(t){const b=$('#groups').getBoundingClientRect();sort(calm||-b.top>innerHeight*.45);walk();abTick(t||0);requestAnimationFrame(f)})();
+}
+</script>
 </body>
 </html>
